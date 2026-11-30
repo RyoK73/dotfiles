@@ -1,3 +1,4 @@
+-- scrollbar.nvim is v2 now.
 return {
   "petertriho/nvim-scrollbar",
   dependencies = { "lewis6991/gitsigns.nvim" },
