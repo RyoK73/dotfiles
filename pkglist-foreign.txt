@@ -1,0 +1,9 @@
+bfg
+keifu
+mailpit
+omarchy-walker
+openwhispr-bin
+proton-ge-custom-bin
+r2modman-bin
+slack-desktop-wayland
+vkd3d-proton-bin
