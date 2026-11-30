@@ -11,7 +11,7 @@ return {
     },
     scrollbar = {
       preset = "vscode",
-      autohide = false,
+      autohide = true,
     },
     minimap = {
       enabled = false,
