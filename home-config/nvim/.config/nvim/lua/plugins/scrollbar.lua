@@ -13,6 +13,11 @@ return {
     scrollbar = {
       preset = "vscode",
       autohide = true,
+      layout = {
+        columns = {
+          { "track", "marks" }
+        }
+      }
     },
     minimap = {
       enabled = false,
