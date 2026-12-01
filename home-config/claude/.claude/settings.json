@@ -62,7 +62,7 @@
       "Edit(**/.env*)",
       "Bash(sudo *)"
     ],
-    "defaultMode": "default"
+    "defaultMode": "auto"
   },
   "model": "sonnet",
   "hooks": {
