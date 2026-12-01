@@ -30,8 +30,10 @@ This _dotfiles_ repository provides the setup for Arch Linux and Mac.
 ├── install-packages.txt # install packages list
 ├── home-config # for symlink based on $HOME
 ├── root-config # for symlink based on /
+├── templates # project templates to copy (not symlinked)
 └── scripts
     ├── add-symlink.sh # symlink install script
+    ├── apply-template.sh # copy a template into a project
     └── install-package.sh # package install script
 
 22 directories, 14 files
@@ -67,6 +69,21 @@ cd dotfiles
   stow --adopt *
   git restore .
   ```
+
+## Project templates
+
+`templates/` has the config files that you copy into each project (e.g. Vitest config, Go `Makefile`).
+Use `scripts/apply-template.sh` to copy them.
+
+```bash
+# List the available templates.
+./scripts/apply-template.sh
+
+# Copy a template into a project. Existing files are skipped.
+./scripts/apply-template.sh node/vitest ~/dev/myapp
+```
+
+See [templates/README.md](./templates/README.md) for details.
 
 ## Utility aliases and functions
 
