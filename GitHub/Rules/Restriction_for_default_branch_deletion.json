@@ -1,0 +1,25 @@
+{
+  "id": 28514957,
+  "name": "Restriction_for_default_branch_deletion",
+  "target": "branch",
+  "source_type": "Repository",
+  "source": "RyoK73/blog",
+  "enforcement": "active",
+  "conditions": {
+    "ref_name": {
+      "exclude": [],
+      "include": [
+        "~DEFAULT_BRANCH"
+      ]
+    }
+  },
+  "rules": [
+    {
+      "type": "deletion"
+    },
+    {
+      "type": "non_fast_forward"
+    }
+  ],
+  "bypass_actors": []
+}
