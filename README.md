@@ -199,6 +199,30 @@ stow -D -d ./home-config nvim
 find ~ -type l -lname '*dotfiles*'
 ```
 
+## Resister SSH-Key
+
+If you use SSH-Key to signature your git commit, use `keychain` and setup the following to skip password input for each commit.
+
+1. Generate SSH-Key
+
+```bash
+ssh-keygen -t ed25519 -C "user_name@device_name" -f ~/.ssh/id_ed25519_user_name
+```
+
+2. Install `keychain`
+
+```bash
+sudo pacman -S keychain
+```
+
+3. Change a keychain command in `.zshrc`.
+
+```bash
+eval "$(keychain --eval --quiet your-ssh-filename)"
+```
+
+4. Restart Shell
+
 ## License
 
 MIT

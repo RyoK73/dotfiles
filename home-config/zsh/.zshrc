@@ -28,3 +28,7 @@ case ":$PATH:" in
 *) export PATH="$PNPM_HOME/bin:$PATH" ;;
 esac
 # pnpm end
+
+# SSH-Key Register
+# If restart your pc, the passphrase input is required on the terminal.
+eval "$(keychain --eval --quiet id_ed25519_RyoK73)"
