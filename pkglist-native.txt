@@ -72,11 +72,15 @@ imagemagick
 impala
 imv
 inetutils
+intel-media-driver
+intel-ucode
 inxi
 iwd
+jdk-openjdk
 jq
 kdenlive
 kernel-modules-hook
+keychain
 keyd
 kitty
 kvantum-qt5
@@ -126,10 +130,12 @@ pamixer
 pinta
 pipewire
 pipewire-alsa
+pipewire-jack
 pipewire-pulse
 playerctl
 plocate
 plymouth
+pnpm
 polkit-gnome
 postgresql-libs
 power-profiles-daemon
@@ -148,6 +154,7 @@ signal-desktop
 slurp
 snapper
 socat
+sof-firmware
 spotify
 starship
 steam
@@ -160,6 +167,7 @@ system-config-printer
 tailwindcss-language-server
 tesseract
 tesseract-data-eng
+thermald
 tldr
 tmux
 tobi-try
@@ -180,6 +188,7 @@ uwsm
 vim
 visual-studio-code-bin
 vivaldi
+vpl-gpu-rt
 vscode-css-languageserver
 vscode-html-languageserver
 vscode-json-languageserver
