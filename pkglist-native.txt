@@ -130,7 +130,6 @@ pamixer
 pinta
 pipewire
 pipewire-alsa
-pipewire-jack
 pipewire-pulse
 playerctl
 plocate
