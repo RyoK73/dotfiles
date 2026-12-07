@@ -36,3 +36,13 @@ function mktouch() {
 function catc() {
 	cat "$1" | wl-copy
 }
+
+# pushd & popd時にdirs -vの結果を表示する
+setopt PUSHD_SILENT   # 標準の横並び表示を止める
+
+pushd() {
+  builtin pushd "$@" && dirs
+}
+popd() {
+  builtin popd "$@" && dirs
+}
