@@ -1,14 +1,22 @@
 return {
   "lewis6991/gitsigns.nvim",
   enabled = true,
-  opts = {
-    on_attach = function(bufnr)
+  opts = function(_, opts)
+    -- LazyVim側のon_attach(<leader>gh系のキーマップ)を退避する。
+    -- 関数はマージされず上書きされるため、退避しないとLazyVim側のキーマップが消える。
+    local lazyvim_on_attach = opts.on_attach
+
+    opts.on_attach = function(bufnr)
+      if lazyvim_on_attach then
+        lazyvim_on_attach(bufnr)
+      end
+
       local gitsigns = require("gitsigns")
 
-      local function map(mode, l, r, opts)
-        opts = opts or {}
-        opts.buffer = bufnr
-        vim.keymap.set(mode, l, r, opts)
+      local function map(mode, l, r, keymap_opts)
+        keymap_opts = keymap_opts or {}
+        keymap_opts.buffer = bufnr
+        vim.keymap.set(mode, l, r, keymap_opts)
       end
 
       -- Navigation
@@ -66,6 +74,6 @@ return {
 
       -- Text object
       map({ "o", "x" }, "ih", gitsigns.select_hunk)
-    end,
-  },
+    end
+  end,
 }
