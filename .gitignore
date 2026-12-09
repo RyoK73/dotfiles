@@ -2,3 +2,5 @@ image/personal/**/*
 
 **/.claude/**/omarchy/**/*
 **/*.log
+
+**/.config/keyd/app.lock
