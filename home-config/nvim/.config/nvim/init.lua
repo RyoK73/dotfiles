@@ -15,6 +15,12 @@ vim.api.nvim_create_autocmd("FileType", {
   end,
 })
 
+--- 折りたたみ設定
+vim.o.foldexpr = "v:lua.vim.treesitter.foldexpr()"
+vim.o.foldlevel = 0 --- #は展開され、##以降は格納される
+vim.o.foldmethod = "expr"
+vim.o.foldtext = "" -- 任意; 既定の折り畳み表示が嫌いな人用
+
 local groups = {
   "Normal",
   "NormalNC",
