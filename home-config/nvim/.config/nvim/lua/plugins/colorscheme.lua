@@ -12,6 +12,7 @@ return {
       })
       require("onedark").load()
       vim.api.nvim_set_hl(0, "CursorLine", { bg = "NONE" })
+      vim.api.nvim_set_hl(0, "@markup.strong.markdown_inline", { fg = "#469eff", bold = true })
     end,
   },
 }
