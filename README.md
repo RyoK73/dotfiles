@@ -85,6 +85,32 @@ Use `scripts/apply-template.sh` to copy them.
 
 See [templates/README.md](./templates/README.md) for details.
 
+## Hyprland
+
+The Hyprland config is written in Lua.
+The personal files are in `home-config/hyprland/.config/hypr/`.
+They load after the Omarchy defaults, so they only hold the overrides.
+
+The config does not pin workspaces to monitors.
+It uses the per-monitor workspaces that Omarchy provides, so there is no per-machine file in this repository.
+
+### Disable the touchpad on a laptop
+
+The touchpad setting depends on the machine, so this repository does not manage it.
+Run the following command once on the machine:
+
+```bash
+omarchy-toggle-input-device touchpad off
+```
+
+- The device name is saved to `~/.local/state/omarchy/toggles/hypr/touchpad-disabled-name`.
+  The touchpad stays disabled after `hyprctl reload` and after a reboot, because Omarchy reads that file when it loads the config.
+- Run `omarchy-toggle-input-device touchpad on` to enable it again.
+  `toggle` switches between the two states.
+- The file is not part of this repository, so run the command again on a new machine.
+- The previous `hosts/omarchy-note.conf` disabled the device `ftcs1000:00-2808:0101-touchpad`.
+  Run `hyprctl devices` to see the touchpad name on another machine.
+
 ## Utility aliases and functions
 
 - `sysup`: Update `zinit` and `pacman`.
