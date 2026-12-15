@@ -66,6 +66,10 @@ for _, letter in ipairs({ "H", "J", "K", "L" }) do
 	hl.unbind("SUPER + CTRL + " .. letter)
 end
 hl.unbind("SUPER + N")
+hl.unbind("SUPER + SHIFT + N")
+hl.unbind("SUPER + SHIFT + S")
+hl.unbind("SUPER + SHIFT + T")
+hl.unbind("SUPER + SHIFT + RETURN")
 hl.unbind("SUPER + TAB")
 hl.unbind("SUPER + SHIFT + TAB")
 hl.unbind("SUPER + SHIFT + UP")
