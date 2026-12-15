@@ -18,6 +18,14 @@ return {
           },
         },
       },
+      sources = {
+        explorer = {
+          hidden = true, -- 隠しファイルを表示
+        },
+        files = {
+          hidden = true, -- 隠しファイルを表示
+        },
+      },
     },
     indent = {
       enabled = true,
