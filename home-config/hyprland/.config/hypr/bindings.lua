@@ -57,14 +57,29 @@ o.bind("SUPER + Y", "Toggle window split", hl.dsp.layout("togglesplit"))
 -- SUPER + SHIFT + Y は Omarchy の既定では YouTube を開くため、上書きします。
 o.rebind("SUPER + SHIFT + Y", "Cycle workspace layout", "omarchy-hyprland-workspace-layout-toggle")
 
--- Omarchy が既定で割り当てているバインドのうち、使わないものを解除します。
+-- 他のアプリやハードウェア側で割り当てるキーを、Hyprland 側ではすべて解除します。
+-- Omarchy の既定に存在しないキーも、既定が増えたときに備えて解除します。
+-- このブロックは、下の新しいバインドを追加する前に実行する必要があります。
+for _, letter in ipairs({ "H", "J", "K", "L" }) do
+	hl.unbind("SUPER + " .. letter)
+	hl.unbind("SUPER + SHIFT + " .. letter)
+	hl.unbind("SUPER + CTRL + " .. letter)
+end
+hl.unbind("SUPER + N")
 hl.unbind("SUPER + TAB")
 hl.unbind("SUPER + SHIFT + TAB")
 hl.unbind("SUPER + SHIFT + UP")
 hl.unbind("SUPER + SHIFT + DOWN")
 hl.unbind("SUPER + CTRL + N")
+hl.unbind("SUPER + CTRL + M")
+hl.unbind("SUPER + SHIFT + W")
 hl.unbind("SUPER + CTRL + W")
 hl.unbind("SUPER + SHIFT + CTRL + R")
+for workspace = 1, 9 do
+	local key = "code:" .. tostring(workspace + 9)
+	hl.unbind("SUPER + SHIFT + " .. key)
+	hl.unbind("SUPER + CTRL + " .. key)
+end
 
 -- SUPER + H/J/K/L でフォーカスを移動します。
 o.bind("SUPER + H", "Focus on left window", hl.dsp.focus({ direction = "l" }))
@@ -78,10 +93,9 @@ o.rebind("SUPER + CTRL + J", "Swap window down", hl.dsp.window.swap({ direction 
 o.rebind("SUPER + CTRL + K", "Swap window up", hl.dsp.window.swap({ direction = "u" }))
 o.rebind("SUPER + CTRL + L", "Swap window to the right", hl.dsp.window.swap({ direction = "r" }))
 
--- SUPER + SHIFT + 数字キーの既定バインドを解除し、SUPER + CTRL + 数字キーでウィンドウをワークスペース1〜9へ移動します。
+-- SUPER + CTRL + 数字キーでウィンドウをワークスペース1〜9へ移動します。
 for workspace = 1, 9 do
 	local key = "code:" .. tostring(workspace + 9)
-	hl.unbind("SUPER + SHIFT + " .. key)
 	o.bind("SUPER + CTRL + " .. key, "Move window to workspace " .. workspace, o.workspaces.move_window(workspace))
 end
 
