@@ -42,10 +42,13 @@ mkdir "$LOCK" 2>/dev/null || exit 0
 
 label_pane_and_agent() {
 	local slug
+	cd "$LOCK_DIR" || return 1
 	# herdr用の環境変数を外し、子のclaudeがherdrのフックを動かさないようにする
 	slug=$(printf '%s' "$TITLE" |
 		env -u HERDR_ENV -u HERDR_PANE_ID -u HERDR_SOCKET_PATH -u HERDR_TAB_ID -u HERDR_WORKSPACE_ID \
 			claude -p --model haiku \
+			--tools "" --setting-sources "" --strict-mcp-config \
+			--disable-slash-commands --no-session-persistence \
 			"次の作業名を、英語の短いスラッグ1つに変換してください。小文字の英数字とハイフンだけを使い、3語以内にしてください。スラッグ以外は何も出力しないでください。" \
 			2>/dev/null)
 
