@@ -25,7 +25,6 @@ docker
 docker-buildx
 docker-compose
 dosfstools
-dotnet-runtime-9.0
 dust
 efibootmgr
 evince
@@ -76,7 +75,6 @@ intel-media-driver
 intel-ucode
 inxi
 iwd
-jdk-openjdk
 jq
 kdenlive
 kernel-modules-hook
