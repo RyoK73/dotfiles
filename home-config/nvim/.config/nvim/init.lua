@@ -17,7 +17,7 @@ vim.api.nvim_create_autocmd("FileType", {
 
 --- 折りたたみ設定
 vim.o.foldexpr = "v:lua.vim.treesitter.foldexpr()"
-vim.o.foldlevel = 1
+vim.o.foldlevel = 0
 vim.o.foldmethod = "expr"
 vim.o.foldtext = "" -- 任意; 既定の折り畳み表示が嫌いな人用
 
