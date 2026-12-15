@@ -73,6 +73,11 @@
           {
             "type": "command",
             "command": "paplay --volume=65000 $HOME/.claude/notification-sound/stop.mp3"
+          },
+          {
+            "type": "command",
+            "command": "~/.claude/hooks/herdr-label.sh",
+            "timeout": 5
           }
         ]
       }
