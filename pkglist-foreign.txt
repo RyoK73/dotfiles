@@ -1,8 +1,6 @@
 bfg
-dotnet-runtime-9.0
 keifu
 mailpit
-omarchy-walker
 openwhispr-bin
 proton-ge-custom-bin
 r2modman-bin
