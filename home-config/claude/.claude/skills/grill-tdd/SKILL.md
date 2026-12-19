@@ -1,121 +1,37 @@
 ---
 name: grill-tdd
-description: 機能実装の前に、計画や設計についてユーザーを徹底的にインタビューし、リスクの高い部分のテスト項目(仕様)を一緒に確定する。壁打ちの内容を `<repo>.worktree/grill-me/` に記録として保存し、その後テストを先に書いてから実装する(または自分で実装する)。「仕様を決めてから実装したい」「テスト項目を固めたい」ときに使う。テスト項目や記録が不要な軽い壁打ちは `grill` を使う。
-argument-hint: [実装したい機能・briefのパス]
+description: Before building a feature, interview the user about the design, then fix the test items (the spec) for the high-risk parts together. Save the result as a spec record, then implement test-first or hand over. Use for "decide the spec before implementing" and "fix the test items". Use grill when no test items or record are needed.
+argument-hint: [feature, or path to a brief]
 ---
 
-## 壁打ちフェーズ
+# Grill with tests
 
-この計画のあらゆる側面について、共通理解に達するまで容赦なくインタビューを行う。設計ツリーの各分岐を一つずつ辿り、決定間の依存関係を順番に解決していく。
+## 1. Design
 
-質問は一度に一つずつ行うこと。
+Follow `interview`. Target: the design of the feature and its file layout. Stop condition: a confirmed summary with the high/low risk list.
 
-コードベースを調べることで答えられる質問がある場合は、インタビューの代わりにコードベースを調べること。
+## 2. Test items
 
-壁打ちの中で、機能を次の2種類に分けて把握しておくこと。
+For the high-risk parts only. The test items are a spec the user decides. Do not fill them in by guessing.
 
-- リスクが高い部分: 計算ロジック、権限判定、データ変換、状態遷移など、間違えると気づきにくいもの
-- リスクが低い部分: 画面の見た目、ボイラープレート、設定ファイル、使い捨てのスクリプトなど
+- Write no test code yet. Produce the list of items as a table: input or condition, expected result.
+- Include normal cases, boundaries, and error cases.
+- Present the whole list at once for review. This is the one exception to "one question at a time".
+- If an expected result is unclear, ask. Do not guess.
+- The approved list is the confirmed spec.
+- Low-risk parts get no test items. Say so at the end of the list.
 
-次の点についても確認すること
+## 3. Save the record
 
-- ファイル・ディレクトリ構成
+Fill `~/.claude/skills/create-issue/templates/spec.md` with the decisions and the approved test items.
 
-### 壁打ちの終了
+- Working from an Issue (or the user wants one): create the spec Issue with `create-issue` (kind: spec). Do not add `ready-for-ai`. Only the user adds it.
+- Otherwise: save it as a local file under `$(~/.claude/herdr/record-path.sh grill-me)` named `YYYY-MM-DD-<slug>.md`, and show the absolute path.
 
-未解決の分岐がなくなったら、決定事項を箇条書きで要約する。
-ユーザーの確認を得てから、テスト項目フェーズに進む。
+## 4. Choose how to implement
 
-## テスト項目フェーズ
+Ask the user:
 
-壁打ちが完了したら、リスクが高い部分についてテスト項目を作る。テスト項目はユーザーが決める仕様であり、Claudeが推測で埋めるものではない。
-
-- この段階ではテストコードを書かない。テスト項目の一覧だけを出す
-- 形式は「入力・条件 → 期待する結果」の表にする
-- 正常系に加えて、境界値と異常系も含める
-- 一覧はまとめて提示し、ユーザーにレビューしてもらう(この段階に限り「質問は一度に一つ」の例外とする)
-- 期待する結果が曖昧で決められない項目は、推測で埋めずにユーザーへ質問する
-- ユーザーが承認した一覧を「確定した仕様」とする
-- リスクが低い部分にはテスト項目を作らない(その旨を一覧の末尾に明記する)
-
-## 壁打ち内容の保存（実装方法を問わず必須）
-
-壁打ち内容を、`record-path.sh` が決める `<repo>.worktree/grill-me/` に保存する。
-リポジトリの外なので、コミット対象や `.gitignore` に影響しない。
-worktree で実行しても、全worktreeの壁打ち内容が同じ場所に集まる。
-
-```bash
-dir="$(~/.claude/herdr/record-path.sh grill-me)"
-file="$dir/$(date +%Y-%m-%d)-{テーマのスラッグ}.md"
-```
-
-ファイル名: `{YYYY-MM-DD}-{テーマのスラッグ}.md`
-
-フォーマット:
-
-```markdown
----
-date: { YYYY-MM-DD }
-tags: [grill-me]
-repository: { repository-name }
----
-
-# {テーマ}
-
-## 概要
-
-{壁打ちフェーズで確定した内容のうち全体に通じること・前提事項を記述する}
-
-## 対応ファイル
-
-- [ ] `<ファイルパス>`
-- [ ] `<ファイルパス>`
-- [ ] `<ファイルパス>`
-
-### ファイルツリー
-
-ファイルツリー
-
-### `<ファイルパス>`
-
-{作成されるファイルごとの決定事項を記述する}
-
-#### テスト項目
-
-{承認された「入力・条件 → 期待する結果」の表}
-
-### `<ファイルパス>`
-
-{作成されるファイルごとの決定事項を記述する}
-
-#### テスト項目
-
-{承認された「入力・条件 → 期待する結果」の表}
-```
-
-保存後、ファイルの絶対パスをテキストで表示する（`file://` は付けない）。
-
-新規に作成したときは、続けて `Bash` で `herdr-edit <ファイルの絶対パス>` を実行し、新しいペインで開く。
-次の場合は開かない。
-
-- herdrの外で実行している。`echo "$HERDR_PANE_ID"` が空ならherdrの外とみなす。
-- 同じファイルを更新しただけである。
-
-## 実装方法の選択
-
-テスト項目フェーズが完了したら、必ず`AskUserQuestion`で次を確認する。
-
-- 「claudeが実装する（作成したドキュメントを元にプランモードで進める）」
-- 「自分で実装する」
-
-### claude 実装
-
-その後、プランモードで実行する。
-{壁打ちフェーズ}と{テスト項目フェーズ}の結果をもとに実装計画を立て、次の順序で進める。
-
-1. 確定したテスト項目を、そのままテストコードにする。テスト実行コマンドは `CLAUDE.md` やプロジェクト設定から調べる
-2. 実装の前にテストを実行し、失敗(Red)を確認する。失敗理由が「未実装」であることを確認して報告する。期待値の食い違いなど、別の理由で落ちている場合は実装に進まず、ユーザーに報告する
-3. テストを通す実装を行う。複数ファイルをまとめて作ってよい。テスト項目とテストコードは変更しない。テストが通らず、テスト側の問題が疑われる場合も、修正せずに理由を報告してユーザーの判断を待つ
-4. 全テストが通ったら、テスト結果と変更ファイルの差分を要約して報告する
-
-リスクが低い部分は、テストなしでまとめて実装してよい。
+- Claude implements now: plan mode, then follow `tdd` in spec mode with the approved items.
+- The user implements.
+- Stop here. The spec Issue waits for `ready-for-ai` and a later `/work #N`.
