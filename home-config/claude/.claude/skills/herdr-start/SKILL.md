@@ -1,86 +1,71 @@
 ---
 name: herdr-start
-description: 新機能の実装を始めるために、herdrのworktree workspaceを作り、新しいworkspaceでClaude Codeを起動して /grill-tdd の壁打ちを始める。作る前に、どこまでを1つのブランチにするかをユーザーにインタビューして決める。「この機能を別ブランチで進めたい」「worktreeを切って壁打ちを始めて」など、機能ごとにworktreeとworkspaceを分けたい場面で使う。herdrの中でのみ動く。
-argument-hint: [実装したい機能の説明（省略可）]
+description: Use to start a feature in its own herdr worktree workspace. Interview the user to decide what one branch covers, create the worktree and workspace, and start Claude Code there with /grill-tdd (or /work #N for a ready-for-ai spec Issue). Use for "この機能を別ブランチで進めたい" and "worktreeを切って壁打ちを始めて". Works only inside herdr. Not for work in the current branch.
+argument-hint: [feature description or spec Issue number (optional)]
 ---
 
-# herdr-start モード
+# herdr-start
 
-## 概要
+Create a git worktree and a herdr workspace for one feature. The new workspace starts Claude Code, which reads the brief and begins `/grill-tdd`. `~/.claude/herdr/plant.sh` does the work. This skill only decides the scope, gets the branch name approved, and writes the brief.
 
-壁打ちした内容をもとに、機能ごとのgit worktreeとherdrのworkspaceを作る。
-新しいworkspaceではClaude Codeが `/grill-tdd` で起動し、機能の説明（brief）を読んで壁打ちを始める。
-実処理は `~/.claude/herdr/plant.sh` が行う。このスキルは、ブランチ名の承認とbriefの作成だけを担当する。
+State facts from the current code. An Issue is a definition made at some past time and may differ from the code today, so treat it as intent only.
 
-事実は、現在のコードから読み取って書く。
-GitHub Issueは、作成時点の定義であり、現在のコードとは食い違うことがある。
-そのため、Issueは「意図」の参考にとどめる。
-
-## 事前チェック
+## Pre-check
 
 ```bash
 echo "$HERDR_PANE_ID"
 ```
 
-空の場合は「herdrの中で実行してください」と伝えて終了する。
+If empty, tell the user "run this inside herdr" and stop.
 
-## 手順
+## Steps
 
-### Step 1: 壁打ちフェーズ
+### Step 1: Scope
 
-まず、現状のコードを読む。壁打ちは、読んだコードを前提に進める。
+Read the current code first. Interview from what you read.
 
-1. 最新化: コードを読む前に、`git pull --rebase origin main` を実行する。
-   - 未コミットの変更などで失敗したときは、エラーをそのままユーザーに伝えて終了する。`--autostash` などで回避しない。
-   - `create.sh` は現ブランチ（HEAD）からworktreeを作り、直前にも `git pull --rebase origin main` を行う。未コミットの変更は引き継がれない。
-2. `$ARGUMENTS` と、会話から、実装したい機能を把握する。Issue番号があれば `gh issue view` で読む。Issueは「意図」として扱う。
-3. 機能に関連するコード領域を特定し、`Read` で読む。
+1. Update: run `git pull --rebase origin main` before reading code.
+   - On failure (uncommitted changes, etc.), tell the user the error as is and stop. Do not work around it with `--autostash`.
+   - `create.sh` makes the worktree from the current branch (HEAD) and runs `git pull --rebase origin main` again just before. Uncommitted changes are not carried over.
+2. Read `$ARGUMENTS` and the conversation to understand the feature. If there is an Issue number, read it with `gh issue view`. Treat the Issue as intent.
+3. Find the code areas the feature touches and `Read` them.
 
-そのうえで、ユーザーの希望について、共通理解に達するまで容赦なくインタビューを行う。設計ツリーの各分岐を一つずつ辿り、決定間の依存関係を順番に解決していく。
+Then follow `interview`. Target: the scope of one branch (what it includes and what goes to another branch). Stop condition: the confirmed scope. Leave design details and test items to `grill-tdd`.
 
-質問は一度に一つずつ行うこと。
+**Issue mode.** If the argument is an Issue number, check its labels. If it is a `spec` with `ready-for-ai`, skip the interview. The Issue is the spec. Still do items 1 and 3, compare the Issue with the code, and put every difference in the brief. Then do Steps 2 to 5, and pass the Issue number in Step 4 so the new workspace starts with `/work #<N>` instead of `/grill-tdd`. Any other Issue is only intent, so interview as above.
 
-コードベースを調べることで答えられる質問がある場合は、インタビューの代わりにコードベースを調べること。
+### Step 2: Branch name
 
-ここで決めるのは、1つのブランチで扱う範囲(何を含め、何を別ブランチに分けるか)までとする。
-設計の詳細やテスト項目は、新しいworkspaceの `/grill-tdd` に任せる。
+Propose one branch name per feature and get the user's approval.
 
-### Step 2: ブランチ名の承認
+- Separate words with `-`. Example: `feat-create-feature`.
+- Do not create the worktree before approval.
 
-機能ごとにブランチ名の案を1つ出し、ユーザーの承認を得る。
+### Step 3: Brief
 
-- 単語は `-` で区切る。
-- 承認を得るまで、worktreeは作らない。
-- 例: feat-create-feature
+`Write` a description of the feature to a markdown file in the scratchpad. The new Claude Code starts from this file alone. Before writing, re-read the code behind every fact you put in it. Use these four headings:
 
-### Step 3: briefの作成
+- Current state (from code): only facts you read, with file paths. Include the base branch name and whether there are uncommitted changes.
+- Intent: the feature description, decided policies and constraints, and the branch scope, from the Issue and the conversation.
+- Differences: where the Issue or conversation disagrees with the current code. "None" if there are none.
+- References: files and Issue numbers to read.
 
-機能の説明を、スクラッチパッドのmdファイルに `Write` で書く。
-新しいClaude Codeは、このファイルだけを手がかりに壁打ちを始める。
-書く前に、briefに載せる事実のコードを読み直して検証する。
-次の4つの見出しで構成する。
-
-- 現状（コードから）: 読んで確認した事実だけを、ファイルパス付きで書く。基準のブランチ名と、未コミットの変更の有無も書く。
-- 意図: Issueと会話からの、実装したい機能の説明、決まっている方針や制約、ブランチの範囲。
-- 差分: Issueや会話の記述が、現状のコードと食い違う点。なければ「なし」と書く。
-- 参照: 参照すべきファイルとIssue番号。
-
-### Step 4: 実行
+### Step 4: Run
 
 ```bash
-~/.claude/herdr/plant.sh <branch> <briefのパス>
+~/.claude/herdr/plant.sh <branch> <brief-path>              # starts /grill-tdd
+~/.claude/herdr/plant.sh <branch> <brief-path> <issue-number>   # Issue mode: starts /work #N
 ```
 
-マージ済みのworktreeの片付け、`git pull --rebase origin main`、worktree作成、push、briefの保存、Claude Codeの起動までを、スクリプトが行う。
+The script cleans up merged worktrees, runs `git pull --rebase origin main`, creates the worktree, pushes, saves the brief and starts Claude Code.
 
-### Step 5: 報告
+### Step 5: Report
 
-スクリプトが出力した、worktreeのパス、workspace、briefの保存先をユーザーに伝える。
+Tell the user the worktree path, the workspace, and where the brief was saved.
 
-新しいworkspaceで初めてClaude Codeを起動するときは、フォルダを信頼するかの確認が出る。
-ユーザーが `Yes, I trust this folder` を選ぶ必要があることを伝える。
+When Claude Code starts in the new workspace for the first time, it asks whether to trust the folder. Tell the user to choose `Yes, I trust this folder`.
 
-## 注意
+## Notes
 
-- `plant.sh` が失敗したときは、エラーをそのまま伝える。`--force` や手動での `git worktree add` で回避しない。
-- 片付けは `~/.claude/herdr/cut.sh`（alias `hdc`）で行う。PRレビュー後に自動では閉じない。
+- If `plant.sh` fails, report the error as is. Do not work around it with `--force` or a manual `git worktree add`.
+- Clean up with `~/.claude/herdr/cut.sh` (alias `hdc`). It does not close automatically after PR review.
