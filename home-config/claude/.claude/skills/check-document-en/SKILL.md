@@ -1,100 +1,97 @@
 ---
 name: check-document-en
-description: 自分で書いた英文（コミットメッセージ、コードコメント・docstring、READMEなどの文書）の文法と自然さをチェックし、修正文と指摘を返す。「この英語をチェックして」「英文を添削して」というときに使う。英訳や、文章の新規作成はこのスキルの範囲外。
-argument-hint: [チェックしたい英文]
+description: Use to check the grammar and naturalness of English the user wrote (commit messages, code comments and docstrings, READMEs and other documents). Returns a corrected text and the points. Use for "この英語をチェックして" and "英文を添削して". Not for translating into English or for writing new text.
+argument-hint: [English text to check]
 ---
 
-## このスキルがやること
+# check-document-en
 
-英語で書かれた文章を対象に、ネイティブスピーカーが読んで不自然に感じる箇所がないかをチェックする。
-文法的な誤りだけでなく、その文書の種類における言い回しの癖や、充足度も対象にする。
+Check English text for anything a native speaker would find unnatural. Cover grammar errors, the phrasing habits of the document type, and what is missing.
 
-## 対象の取得
+## Getting the target
 
-- 引数として英文が渡された場合: それをそのままチェック対象にする。
-- 引数がない場合: "チェック対象のドキュメント本文を入力してください。"と出力する。
+- If text is given as the argument, check it as is.
+- If there is no argument, output "チェック対象のドキュメント本文を入力してください。"
 
-## 文書の種類の判定
+## Document type
 
-対象が次のどれに当たるかを、内容と会話から判定する。
-判別できないときは、決めつけずにユーザーへ確認する。
+Decide which type the target is from its content and the conversation. If you cannot tell, ask the user. Do not assume.
 
-- コミットメッセージ
-- コードコメント・docstring
-- README などの文書
+- commit message
+- code comment or docstring
+- README or other document
 
-## チェック観点
+## What to check
 
-以下は代表的な着眼点で、これに限らない。
+These are typical points, not a complete list.
 
-### 共通
+### All types
 
-- 冠詞(a/an/the)の過不足
-- 前置詞の選択(for/of/toの誤用、不要な前置詞句)
-- 単数・複数の一致
-- 時制の混在
-- 冗長な表現(圧縮できる複合名詞をわざわざ前置詞句にしているなど)
-- スペル・タイポ
+- Missing or extra articles (a/an/the)
+- Prepositions (misuse of for/of/to, unneeded prepositional phrases)
+- Singular/plural agreement
+- Mixed tenses
+- Wordiness (for example, a prepositional phrase where a compound noun would be shorter)
+- Spelling and typos
 
-### コミットメッセージ
+### Commit messages
 
-- `Read` で `~/.gitmessage` を読み、その書式(type、件名、Why / What)を基準にする。
-- タイトル行(1行目)は、簡潔さと動詞の形が重要になりやすいので、特に注意する。
-- 命令形を要求するのはタイトル行のみとする。
-- 本文(What、Why などの箇条書き)は、現在形・過去形・命令形のいずれも、それだけでは誤りとして扱わない。
+- `Read` `~/.gitmessage` and use its format (type, subject, Why / What) as the standard.
+- Watch the title line (line 1) most. Brevity and verb form matter there.
+- Require the imperative only in the title line.
+- Do not treat present, past or imperative in the body (What, Why bullets) as an error by itself.
 
-### コードコメント・docstring
+### Code comments and docstrings
 
-- コメントの形(完全な文か、句か)が、同じファイルの中で統一されているか。
-- 対象のコードが会話やファイルから確認できる場合、コードの内容と食い違う記述がないか。
-- 識別子(関数名・変数名)の綴りは、指摘の対象にしない。
+- Is the comment form (full sentence or phrase) consistent within the same file?
+- If the code can be confirmed from the conversation or files, does any comment contradict it?
+- Do not flag the spelling of identifiers (function and variable names).
 
-### README などの文書
+### READMEs and other documents
 
-- 見出しの形(名詞句か、動詞始まりか)が統一されているか。
-- 手順の文が命令形で統一されているか。
-- 同じものを指す用語の表記が揺れていないか。
+- Is the heading form (noun phrase or verb first) consistent?
+- Are procedure sentences consistently imperative?
+- Is the term for the same thing spelled consistently?
 
-問題が見当たらない場合は、無理に指摘をひねり出さない。「問題ありません」とだけ伝えて終える。
+If you find no problem, do not invent one. Say only "問題ありません" and stop.
 
-## 出力形式
+## Output
 
-必ずこの順序・粒度で、簡潔な箇条書きとして出す。長い説明文にはしない。
-修正文を最初に提示し、その後に指摘を述べる。
+Always use this order and grain, as short bullets. No long prose. Give the corrected text first, then the points.
 
 ```markdown
 ## 修正文
 
-<書き直した完全な文章>
+<the full rewritten text>
 
-- 多岐にわたる場合、見出しごとに記述
-- 元の文章の構成・順序・内容は変えず、指摘した箇所だけを直す
+- If the text spans several headings, write it by heading
+- Keep the structure, order and content of the original. Fix only the points you flag
 
 ### 追記案
 
-<元の文章に書かれていない、不足している項目の追記案>
+<additions for items the original lacks>
 
-- 修正文の続きとして、不足している項目だけを書く
-- コミットメッセージの場合は、`~/.gitmessage` の Why / What のうち欠けているものを対象にする
-- 追記案が不要な場合(すでに十分書かれている場合)は、このセクション自体を省略する
+- Continue the corrected text and write only the missing items
+- For a commit message, cover whichever of Why / What from `~/.gitmessage` is missing
+- If no additions are needed (it is already complete), omit this whole section
 
 ## 指摘
 
-- "<問題のある箇所>" → <何がどう不自然か、一言>
-- (指摘が複数あれば列挙。なければ「特に問題ありません」の一行のみ)
+- "<problem spot>" → <what is unnatural and how, in a few words>
+- (List several points if there are several. If none, one line: 特に問題ありません)
 ```
 
-## 注意点
+## Notes
 
-- 複数行の本文がある場合、タイトル行と本文で指摘を分けて構わない。
-- 修正文を提示する際、元の文章が伝えようとしている内容を変えない。文法・言い回しの修正に留め、意味を変えるような書き換えはしない。
-- 修正文と指摘は必ず対応させる。
-  - 修正文で変えた箇所は、すべて指摘に挙げる。
-  - 指摘していない箇所は、修正文で変えない。
-  - 構成の入れ替え(What と Why の順序など)や、文の言い換え・追加を黙って行わない。
-- 指摘の根拠は、誤りと好みで区別する。
-  - 文法・語法上の誤りは、指摘として断定してよい。
-  - プロンプト・スキル・ドキュメントに書かれていない規則を、あたかも決まりであるかのように述べない。
-- 元の文章の意図が曖昧で、複数の解釈が成り立つ場合は、修正文でどちらかに決めつけず、解釈を明記して確認を促す。
-- 不足している記述は、指摘ではなく「追記案」として修正文の後に提示する。
-  - 追記案は、会話・差分から確認できる事実に基づいて書く。確認できない内容は推測と明記する。
+- For a multi-line body, you may separate points for the title line and the body.
+- Do not change what the original means. Limit fixes to grammar and phrasing. No rewrites that change meaning.
+- Match the corrected text and the points exactly.
+  - List every change you made in the corrected text.
+  - Do not change anything you did not list.
+  - Do not silently reorder (What and Why, for example), rephrase or add sentences.
+- Separate errors from preferences.
+  - You may state a grammar or usage error as fact.
+  - Do not present a rule that is not written in the prompt, skill or document as if it were a standard.
+- If the intent is ambiguous and has several readings, do not pick one in the corrected text. State the readings and ask the user to confirm.
+- Give missing content as an "追記案" after the corrected text, not as a point.
+  - Base additions on facts confirmed from the conversation or diff. Mark anything unconfirmed as a guess.

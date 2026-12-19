@@ -1,15 +1,15 @@
-# DESIGN.md 公式仕様リファレンス
+# DESIGN.md official spec reference
 
-出典: https://github.com/google-labs-code/design.md `docs/spec.md` (Apache-2.0, Google Labs, version: alpha)
+Source: https://github.com/google-labs-code/design.md `docs/spec.md` (Apache-2.0, Google Labs, version: alpha)
 
-DESIGN.mdは「YAML frontmatter（機械可読トークン）」＋「Markdown本文（人間可読の説明・根拠）」の2部構成。トークンが正とし、本文はその適用文脈を説明する。
+DESIGN.md has two parts: YAML frontmatter (machine-readable tokens) and Markdown body (human-readable explanation and rationale). The tokens are the source of truth. The body explains the context in which they apply.
 
-## 1. YAML frontmatter スキーマ
+## 1. YAML frontmatter schema
 
 ```yaml
-version: <string>          # 任意, 現在 "alpha"
-name: <string>              # 必須
-description: <string>       # 任意
+version: <string>          # optional, currently "alpha"
+name: <string>              # required
+description: <string>       # optional
 colors:
   <token-name>: <Color>
 typography:
@@ -23,30 +23,30 @@ components:
     <token-name>: <string|token reference>
 ```
 
-- `<scale-level>` は `xs`/`sm`/`md`/`lg`/`xl`/`full` 等の任意の文字列キー。
-- **Color**: 有効なCSSカラー文字列。Hex(`#RGB`/`#RRGGBB`/`#RRGGBBAA`)、named color、`rgb()`/`hsl()`/`hwb()`、`oklch()`/`oklab()`/`lch()`/`lab()`、`color-mix()`。WCAGコントラスト判定のため内部的にsRGBへ変換される。**Hexが推奨デフォルト**。
-- **Typography**: `fontFamily`(string) / `fontSize`(Dimension) / `fontWeight`(number, 例400・700) / `lineHeight`(Dimension | 単位なし数値。単位なしはfontSizeへの乗数、CSS慣行として推奨) / `letterSpacing`(Dimension) / `fontFeature`(string, font-feature-settings) / `fontVariation`(string, font-variation-settings)。
-- **Dimension**: 単位付き文字列。有効単位は `px` / `em` / `rem` のみ。
-- **Token Reference**: `{path.to.token}` 形式でYAMLツリー内の他の値を参照。基本はプリミティブ値を指す（`colors.primary-60`など、グループ自体は不可）。ただし`components`セクション内では複合値（`{typography.label-md}`）への参照も許可。
+- `<scale-level>` is any string key, such as `xs`/`sm`/`md`/`lg`/`xl`/`full`.
+- **Color**: a valid CSS color string. Hex (`#RGB`/`#RRGGBB`/`#RRGGBBAA`), named colors, `rgb()`/`hsl()`/`hwb()`, `oklch()`/`oklab()`/`lch()`/`lab()`, `color-mix()`. It is converted to sRGB internally for the WCAG contrast check. **Hex is the recommended default.**
+- **Typography**: `fontFamily`(string) / `fontSize`(Dimension) / `fontWeight`(number, e.g. 400, 700) / `lineHeight`(Dimension | unitless number; unitless is a multiplier of fontSize and is the recommended CSS practice) / `letterSpacing`(Dimension) / `fontFeature`(string, font-feature-settings) / `fontVariation`(string, font-variation-settings).
+- **Dimension**: a string with a unit. The only valid units are `px` / `em` / `rem`.
+- **Token Reference**: `{path.to.token}` refers to another value in the YAML tree. It normally points to a primitive value (`colors.primary-60`, for example; a group itself is not allowed). Inside `components`, a reference to a composite value (`{typography.label-md}`) is also allowed.
 
 ### colors
-`map<string, Color>`。**少なくとも `primary` は必須**。複数パレットがある場合、`primary`/`secondary`/`tertiary`/`neutral` の順で命名するのが一般的な慣習。
+`map<string, Color>`. **`primary` is required at minimum.** When there are several palettes, the usual naming order is `primary`/`secondary`/`tertiary`/`neutral`.
 
 ### typography
-`map<string, Typography>`。多くのデザインシステムは9〜15段階のtypography levelを持つ。`headline`/`display`/`body`/`label`/`caption`等の意味カテゴリ×サイズ(`small`/`medium`/`large`)で命名するのが一般的。
+`map<string, Typography>`. Many design systems have 9 to 15 typography levels. The usual naming is a semantic category (`headline`/`display`/`body`/`label`/`caption`) times a size (`small`/`medium`/`large`).
 
 ### rounded
-`map<string, Dimension>`。ボタン・カード等の角丸トークン。
+`map<string, Dimension>`. Corner radius tokens for buttons, cards and similar.
 
 ### spacing
-`map<string, Dimension | number>`。スペーシングスケール識別子→寸法値、またはカラム数等の単位なし数値。
+`map<string, Dimension | number>`. A spacing scale identifier mapped to a dimension, or to a unitless number such as a column count.
 
 ### components
-`map<string, map<string, string>>`。コンポーネント識別子→サブトークン群。値はリテラルまたは他トークンへの参照。
+`map<string, map<string, string>>`. A component identifier mapped to its sub-tokens. A value is a literal or a reference to another token.
 
-**コンポーネントプロパティトークン一覧**: `backgroundColor`(Color) / `textColor`(Color) / `typography`(Typography) / `rounded`(Dimension) / `padding`(Dimension) / `size`(Dimension) / `height`(Dimension) / `width`(Dimension)
+**Component property tokens**: `backgroundColor`(Color) / `textColor`(Color) / `typography`(Typography) / `rounded`(Dimension) / `padding`(Dimension) / `size`(Dimension) / `height`(Dimension) / `width`(Dimension)
 
-**バリアント**: 状態違い（active/hover/pressed等）は別キーとして定義する。例: `button-primary`, `button-primary-hover`, `button-primary-active`。
+**Variants**: define state variants (active/hover/pressed and so on) as separate keys. Example: `button-primary`, `button-primary-hover`, `button-primary-active`.
 
 ```yaml
 components:
@@ -59,11 +59,11 @@ components:
     backgroundColor: "{colors.primary-70}"
 ```
 
-## 2. Markdown本文セクション
+## 2. Markdown body sections
 
-`##`（h2）見出しのみがセクションとしてパースされる。任意で`#`(h1)をドキュメントタイトルに使えるが、セクションとしては扱われない。**セクションは省略可能だが、存在するものは下記の順序で並べること**。
+Only `##` (h2) headings are parsed as sections. You may use `#` (h1) for the document title, but it is not treated as a section. **Sections are optional, but the ones that exist must appear in the order below.**
 
-| # | セクション名 | 別名 |
+| # | Section name | Alias |
 |---|---|---|
 | 1 | Overview | Brand & Style |
 | 2 | Colors | — |
@@ -74,29 +74,29 @@ components:
 | 7 | Components | — |
 | 8 | Do's and Don'ts | — |
 
-### Overview（Brand & Style）
-製品の見た目・感触の総合説明。ブランドパーソナリティ、対象ユーザー、UIが喚起すべき感情（プレイフル/プロフェッショナル、密/疎 等）を記述。個別トークンが未定義な場面でエージェントの高レベルな判断基準として機能する。
+### Overview (Brand & Style)
+A general description of the look and feel of the product. Describe the brand personality, the target users, and the emotion the UI should evoke (playful or professional, dense or sparse, and so on). It acts as the high-level criterion for an agent's judgment where no individual token is defined.
 
 ### Colors
-主要カラーパレットの説明。少なくとも`primary`を含む。複数パレットがあれば各々の役割（例: primary=見出し・本文、secondary=境界線・注釈、tertiary=インタラクション専用、neutral=背景）を記述する。
+A description of the main color palette. It includes at least `primary`. If there are several palettes, describe each role (for example primary = headings and body, secondary = borders and annotations, tertiary = interaction only, neutral = background).
 
 ### Typography
-フォント戦略。使用フォントファミリーと、見出し/本文/ラベル等各レベルの役割・ウェイト・使いどころを記述。
+The font strategy. Describe the font families used, and the role, weight and use of each level (heading, body, label, and so on).
 
-### Layout（Layout & Spacing）
-グリッドモデル（Fluid/Fixed-Max-Width等）とスペーシングスケール（基準単位、コンテナ内パディング等）を記述。
+### Layout (Layout & Spacing)
+The grid model (Fluid, Fixed-Max-Width, and so on) and the spacing scale (base unit, padding inside containers, and so on).
 
-### Elevation & Depth（Elevation）
-視覚的階層の作り方。シャドウを使うか、あるいはトーナルレイヤーや境界線・コントラストなどの代替手段かを記述。
+### Elevation & Depth (Elevation)
+How visual hierarchy is built. Describe whether it uses shadows, or alternatives such as tonal layers, borders and contrast.
 
 ### Shapes
-角丸・コーナー処理の方針（最小半径・一貫性ルール）を記述。
+The policy for corner radius and corner treatment (minimum radius, consistency rules).
 
 ### Components
-ボタン・チップ・リスト・ツールチップ・チェックボックス・ラジオボタン・入力欄等、共通コンポーネントのスタイル指針。各状態（hover/active/error等）を含む。ドメイン固有のコンポーネント追加も推奨される。
+Style guidance for common components: buttons, chips, lists, tooltips, checkboxes, radio buttons, input fields and so on, including each state (hover/active/error and so on). Adding domain-specific components is also encouraged.
 
 ### Do's and Don'ts
-実践的なガイドラインと落とし穴。例:
+Practical guidelines and pitfalls. Example:
 ```markdown
 ## Do's and Don'ts
 
@@ -106,19 +106,19 @@ components:
 - Don't use more than two font weights on a single screen
 ```
 
-## 3. 推奨トークン名（非規範的）
+## 3. Recommended token names (non-normative)
 
 - **Colors**: `primary`, `secondary`, `tertiary`, `neutral`, `surface`, `on-surface`, `error`
 - **Typography**: `headline-display`, `headline-lg`, `headline-md`, `body-lg`, `body-md`, `body-sm`, `label-lg`, `label-md`, `label-sm`
 - **Rounded**: `none`, `sm`, `md`, `lg`, `xl`, `full`
 
-## 4. 未知コンテンツの扱い
+## 4. Handling unknown content
 
-| ケース | 挙動 |
+| Case | Behavior |
 |---|---|
-| 未知のセクション見出し | そのまま保持。エラーにしない（例: `## Iconography`） |
-| 未知のcolorトークン名 | 値が有効なら受理 |
-| 未知のtypographyトークン名 | 受理 |
-| 未知のspacing値 | 受理。有効なDimensionでなければ文字列として保持 |
-| 未知のcomponentプロパティ | 警告付きで受理 |
-| セクション見出しの重複 | エラー。ファイルを拒否（例: `## Colors`が2つ） |
+| Unknown section heading | Keep it as is. Not an error (for example `## Iconography`) |
+| Unknown color token name | Accept if the value is valid |
+| Unknown typography token name | Accept |
+| Unknown spacing value | Accept. If it is not a valid Dimension, keep it as a string |
+| Unknown component property | Accept with a warning |
+| Duplicate section heading | Error. Reject the file (for example two `## Colors`) |

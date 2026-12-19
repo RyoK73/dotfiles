@@ -1,143 +1,126 @@
 ---
 name: git-commit
-description: ステージ済みの変更から、`~/.gitmessage` のテンプレート（Why と What を分ける）に沿った英語のコミットメッセージ案を作り、確認を得てからコミットする。ステージ済みの変更がなければ、会話の文脈から対象を判断してステージする。文脈がなければユーザーに質問してステージする。複数の目的・種類の変更は、基準に沿ってコミットを分割する案を作る。引数に `wip` を渡すと作業途中のコミットにする。push はこのスキルの範囲外。
+description: Use to commit. Draft an English commit message from the staged changes, following the `~/.gitmessage` template (Why and What kept separate), and commit after approval. If nothing is staged, pick the target from the conversation, or ask, then stage it. For changes with several purposes or types, propose splitting into several commits. Pass `wip` for a work-in-progress commit. Pushing is out of scope.
 argument-hint: [wip]
 ---
 
-## このスキルがやること
+# git-commit
 
-ステージ済みの変更を読み、`~/.gitmessage` のテンプレートに沿ったコミットメッセージ案を作る。
-ユーザーの承認を得てからコミットする。
-ステージ済みの変更がある場合は、ユーザーのステージを尊重し、`git add` / `git reset` で変更しない。
-ステージ済みの変更がない場合のみ、このスキルが対象を決めてステージする（手順 1）。
-push はしない。
+Read the staged changes and draft a commit message that follows `~/.gitmessage`. Commit after the user approves. If something is staged, respect the user's staging and do not change it with `git add` or `git reset`. Only when nothing is staged does this skill choose the target and stage it (step 1). Never push.
 
-## 手順
+## Steps
 
-### 1. ステージ済みの変更を確認する
+### 1. Check the staged changes
 
 ```
 git diff --cached
 ```
 
-**ステージ済みの変更がある場合**
+**If something is staged:**
 
-- それだけをコミット対象にする。
-- unstaged や untracked の変更は、メッセージの根拠にしないし、追加でステージもしない。
+- Commit only that.
+- Do not base the message on unstaged or untracked changes, and do not stage them.
 
-**ステージ済みの変更がない場合**
+**If nothing is staged:**
 
-`git status --short` で変更一覧を確認し、次の順に対象を決める。
+Run `git status --short` and decide the target in this order.
 
-1. **会話の文脈から判断できる場合**: 会話で扱った変更（作成・編集したファイル）を対象にする。
-2. **会話の文脈がない、または対象を特定できない場合**: 変更一覧を提示し、どれをコミットするかユーザーに質問する。返答を得てから進む。
+1. **The conversation tells you:** use the changes made in the conversation (files created or edited).
+2. **No conversation context, or the target is unclear:** show the list of changes, ask which to commit, and wait for the answer.
 
-対象が決まったら、ファイルをパスで指定してステージする。
+Once decided, stage by path.
 
 ```
 git add -- <path>...
 ```
 
-- `git add -A` / `git add .` / `git add -u` は使わない。対象外のファイルが混ざるため。
-- 会話と無関係な変更（以前からの未コミットの変更など）は含めない。
-- 1つのファイルに、対象の変更と無関係な変更が混ざっている場合は、そのファイルを含めてよいかユーザーに質問する。`git add -p` は対話式のため使わない。
-- ステージしたファイルの一覧を、手順 3 の案とあわせてユーザーに示す。
-- 変更が1件もなければ、「コミットする変更がありません」と伝えて終了する。
+- Do not use `git add -A`, `git add .` or `git add -u`. They pull in files outside the target.
+- Do not include changes unrelated to the conversation (earlier uncommitted changes, for example).
+- If one file mixes target and unrelated changes, ask the user whether to include the file. Do not use `git add -p`, because it is interactive.
+- Show the list of staged files together with the draft from step 3.
+- If there are no changes at all, say "コミットする変更がありません" and stop.
 
-### 2. 分割の要否を判断する
+### 2. Decide whether to split
 
-ステージ済みの変更に、互いに無関係な内容が混ざっていないかを確認する。
-混ざっていたら、手順 3 の案に「無関係な変更が混ざっているようです」と一言添える。
-分割するかどうかはユーザーが決める。
-ユーザーが元々ステージしていた変更は、勝手に分割したり、`git add` / `git reset` で変更したりしない。
-分割する場合は、ユーザーがステージし直してから再度呼び出す。
-このスキルがステージしたファイルについては、ユーザーの指示があれば `git restore --staged -- <path>` で外してよい。
+Check whether the staged changes mix unrelated content. If they do, add a line to the step 3 draft: "無関係な変更が混ざっているようです". The user decides whether to split.
+Do not split changes the user staged, and do not change them with `git add` or `git reset`. To split, the user restages and calls this skill again.
+For files this skill staged, you may unstage with `git restore --staged -- <path>` when the user asks.
 
-**複数のファイルを、1つのコミットにまとめるか分けるかの基準**
+**Criteria for one commit or several, across several files**
 
-目的が1つにつながっている変更でも、次の基準で分けるべきかを判断する。
-基準が衝突したときは、番号の小さい基準を優先する。
+Even when the purpose is connected, decide with these criteria. When they conflict, the lower number wins.
 
-1. **各コミットが単独で成り立つか**
-   コミットごとに、ビルド・型・テストが通る単位にする。
-   - テストは、検証する対象のコードと同じコミットにする。
-   - 生成物（例: PNG）は、元データ（例: SVG）と同じコミットにする。
-   - 依存される側のコミットを先にする。
-   - ドキュメントは、実装が入ったあとのコミットに置く。実装前に、実装済みのように書いたドキュメントを入れない。
-2. **revert の単位**
-   「あとで戻すなら、どこから戻したいか」で分ける。
-   戻すと副作用があるもの（`project_id`、マイグレーション、環境変数など）は、独立したコミットにする。
-3. **変更の理由（Why）と type**
-   Why が2つ書けるなら、分ける。
-   type が違うもの（`feat` / `docs` / `chore` など）は、1つのコミットにしない。
-   Why が1つで type も同じなら、まとめる。
+1. **Does each commit stand alone?**
+   Make each commit a unit where build, types and tests pass.
+   - Put a test in the same commit as the code it verifies.
+   - Put generated files (a PNG, for example) in the same commit as their source (an SVG, for example).
+   - Put the depended-on commit first.
+   - Put documentation in a commit after the implementation. Do not commit documentation that describes an implementation as done before it exists.
+2. **Unit of revert.**
+   Split by "where would I want to revert from?". Put changes with side effects when reverted (`project_id`, migrations, environment variables) in their own commit.
+3. **Reason (Why) and type.**
+   If you can write two Whys, split. Do not combine different types (`feat` / `docs` / `chore`). One Why and one type: combine.
 
-**1つのファイルに複数の目的が混ざっている場合**
-無理に分けず、ユーザーに質問する。`git add -p` は対話式のため使わない。
+**One file with several purposes:**
+Do not force a split. Ask the user. Do not use `git add -p`.
 
-**分割案を作る場面**
-- ステージ済みの変更をユーザーが用意していた場合: 分割しない。手順 3 の案に「分割したほうがよさそうです」と一言添えるだけにする。
-- ステージ済みの変更がなく、このスキルが対象をステージする場合: 上の基準で分割案を作る。
+**When to propose a split:**
+- The user prepared the staged changes: do not split. Only add a line to the step 3 draft: "分割したほうがよさそうです".
+- Nothing was staged and this skill stages the target: build a split proposal with the criteria above.
 
-### 3. メッセージ案を作る
+### 3. Draft the message
 
-`Read`ツールで`~/.gitmessage`を読んでその書式に従ってください。
+`Read` `~/.gitmessage` and follow its format.
 
-引数に `wip` が渡された場合は、作業途中のコミットとして扱う。
+If the argument is `wip`, treat it as a work-in-progress commit.
 
-- type を `wip` にする。
-- 本文には、作業中のタスクを箇条書きで書く（`~/.gitmessage` の type 一覧の定義に従う）。
+- Set the type to `wip`.
+- In the body, list the tasks in progress as bullets (follow the type definitions in `~/.gitmessage`).
 
-### 4. 案を提示して確認を得る
+### 4. Show the draft and get approval
 
-案を表示し、ユーザーの自由入力の返答を待つ。
+Show the draft and wait for the user's free-text reply.
 
-- 承認（「OK」「ok」「はい」「LGTM」「お願いします」など）なら手順 5 に進む。承認かどうか曖昧な返答は、コミットせずに聞き返す。
-- それ以外は修正指示として扱う。指示を反映して再提示し、承認を得るまで繰り返す。
-- ステージ対象についての指示（「このファイルは外して」など）も修正指示として扱う。このスキルがステージしたファイルに限り、ステージを調整して再提示する。
+- Approval ("OK", "ok", "はい", "LGTM", "お願いします", and so on): go to step 5. If the reply is not clearly approval, do not commit. Ask again.
+- Anything else is a correction. Apply it, show the draft again, and repeat until approved.
+- Instructions about the staging target ("drop this file") are corrections too. Adjust staging only for files this skill staged, then show the draft again.
 
-**分割する場合の提示**
+**When splitting:**
 
-コミットごとに、ファイルの一覧とメッセージ案を、実行順に一覧で提示する。
-承認は、一覧全体に対して1回で得る。
-修正指示があれば、一覧を再提示する。
+Show, in execution order, each commit's file list and message draft as one list. Get one approval for the whole list. If the user corrects it, show the list again.
 
-### 5. コミットする
+### 5. Commit
 
-HEREDOC で標準入力から渡してコミットする。
-エディタは開かない。
+Pass the message on stdin with a heredoc. Do not open an editor.
 
 ```
 git commit -F - <<'EOF'
-<承認されたメッセージ>
+<approved message>
 EOF
 ```
 
-コミット後、`git log -1 --stat` の結果を報告する。
+After committing, report the result of `git log -1 --stat`.
 
-**分割する場合**
+**When splitting:**
 
-承認された順に、次を繰り返す。
-ステージの付け外しは、このスキルがステージしたファイルに限る。
+In the approved order, repeat for each commit. Change staging only for files this skill staged.
 
-1. `git reset -q` でステージを空にし、そのコミットのファイルだけを `git add -- <path>...` でステージする。
-2. 上の HEREDOC でコミットする。
+1. Empty the stage with `git reset -q`, then stage only that commit's files with `git add -- <path>...`.
+2. Commit with the heredoc above.
 
-すべて終えたら、コミットごとの報告の代わりに、`git log -N --stat`（N はコミット数）でまとめて報告する。
-各コミットを単独でチェックアウトしてのテスト実行は、既定では行わない。
-報告には「各コミット単独の検証は未実施」と明記する。
+When all are done, report once with `git log -N --stat` (N is the number of commits), instead of per commit.
+By default, do not check out each commit alone and run tests. State "各コミット単独の検証は未実施" in the report.
 
-### 6. コミットが失敗したとき
+### 6. If the commit fails
 
-pre-commit hook などで失敗したら、エラー内容を報告する。
-フォーマットなど自動修正できる原因なら、修正案を提示してユーザーの承認を得る。
-修正後の再ステージは、ユーザーがステージしていた変更ならユーザーが行う。このスキルがステージした変更なら、このスキルが `git add -- <path>` で行ってよい。
-`--no-verify` は使わない。
+If a pre-commit hook or similar fails, report the error. If the cause can be fixed automatically, such as formatting, propose the fix and get the user's approval.
+Restage after the fix: the user does it for changes the user staged. This skill may do it with `git add -- <path>` for changes this skill staged.
+Never use `--no-verify`.
 
-### 7. 次のフロー
+### 7. Next flow
 
-- "Go Next","次"などの返答があれば、手順 1 にもどり、次のステージ済み変更を読み直してフローを再実行する
+If the user replies "Go Next" or "次", return to step 1, re-read the next staged changes and run the flow again.
 
-## その他
+## Notes
 
-- git worktree は切らない。呼ばれたディレクトリでそのまま作業する。
+- Do not create a git worktree. Work in the directory you were called in.

@@ -1,46 +1,46 @@
 ---
 name: design-md
-description: Google Stitch仕様のDESIGN.md（ブランド・デザインシステムをYAMLトークン＋Markdown説明で記述する形式）を生成する。既存コードベースの解析、参考にしたいUI/サービス（URLまたはサービス名）の調査、対話ヒアリングを組み合わせてデザイントークンを抽出し、カレントディレクトリ直下にDESIGN.mdを作成・更新したいときに使う。「design.mdを作りたい」「〇〇みたいなUI/デザインにしたい」「デザインシステムを文書化したい」というときに使う。
-argument-hint: [参考にしたいUI・サービス名やURL（省略可）]
+description: Use to create or update a DESIGN.md in the current directory, in Google Stitch format (a brand and design system written as YAML tokens plus Markdown prose). Combines analysis of the existing codebase, research on a reference UI or service (URL or name), and an interview to extract design tokens. Use for "design.mdを作りたい", "〇〇みたいなUI/デザインにしたい" and "デザインシステムを文書化したい".
+argument-hint: [reference UI, service name or URL (optional)]
 ---
 
-DESIGN.mdは、ブランド・デザインシステムをAIエージェントに伝えるための自己完結型フォーマット。YAML frontmatter（機械可読トークン）とMarkdown本文（人間可読の説明）の2部構成で、詳細な仕様は `references/spec.md` を参照すること（トークンスキーマ、8セクションの定義・順序、記述例を網羅している）。**生成作業に入る前に必ず一度 `references/spec.md` を読み込むこと。**
+DESIGN.md is a self-contained format that tells AI agents about a brand and design system. It has two parts: YAML frontmatter (machine-readable tokens) and Markdown prose (human-readable explanation). The full spec is in `references/spec.md`: the token schema, the definitions and order of the eight sections, and examples. **Read `references/spec.md` once before you start generating.**
 
-以下の4フェーズで進める。各フェーズを飛ばさず順番に実行すること。
+Work through four phases in order. Do not skip any.
 
-## フェーズ1: 情報収集
+## Phase 1: Gather
 
-デザイントークンの手がかりを、使える範囲で以下すべてから集める。
+Collect clues for the design tokens from everything available below.
 
-1. **既存コードベース解析**: カレントディレクトリ以下に既存プロジェクトがあれば、CSS変数（`:root { --* }`）、Tailwind設定（`tailwind.config.*`のtheme）、デザイントークンファイル（`tokens.json`等）、主要コンポーネント実装（ボタン・入力欄・カード等）を検索し、実際に使われている色・フォント・角丸・スペーシング値を抽出する。
-2. **参考UI/サービスの調査**: ユーザーに「参考にしたいUI・サービスはあるか」を尋ねる。
-   - 具体的なURLが提示された場合 → WebFetchでそのページのHTML/CSSや見た目の特徴（配色・フォント・レイアウト・角丸・余白・コンポーネントの雰囲気）を解析する。
-   - サービス名など固有名のみの場合 → WebSearchでそのサービスの公式サイトURLやブランドガイドライン記事を特定し、見つかったURLをWebFetchで解析する。
-   - WebFetchが使えない、または解析が困難な場合は、検索結果の説明文やブログ記事の記述からトークンの見当をつける。
-3. **対話ヒアリング**: 上記だけでは埋まらない定性的な情報（ブランドパーソナリティ、対象ユーザー、UIが与えたい感情、参考にした要素のうち特に重視する点など）をAskUserQuestionで確認する。1問ずつ、推奨案を添えて聞く。
+1. **Analyze the existing codebase.** If a project exists under the current directory, search CSS variables (`:root { --* }`), the Tailwind config (the theme in `tailwind.config.*`), design token files (`tokens.json` and similar) and the main component implementations (button, input, card). Extract the colors, fonts, corner radii and spacing values actually used.
+2. **Research the reference UI or service.** Ask the user whether there is a UI or service to reference.
+   - If a URL is given: use WebFetch to analyze the page's HTML/CSS and its visual traits (colors, fonts, layout, radii, spacing, component feel).
+   - If only a name is given: use WebSearch to find the official site or a brand guideline article, then analyze the URL you found with WebFetch.
+   - If WebFetch is unavailable or analysis is hard, estimate the tokens from search result text and blog articles.
+3. **Interview.** Use AskUserQuestion for qualitative information the above cannot fill: brand personality, target users, the feeling the UI should give, and which reference traits matter most. Ask one question at a time, with a recommendation.
 
-情報源が競合する場合（コードベースの実装値とユーザーが指定した参考UIの雰囲気が食い違う場合など）は、ユーザーにどちらを優先するか確認する。
+If sources conflict (the codebase values disagree with the mood of the reference UI the user named), ask the user which wins.
 
-## フェーズ2: ドラフト提示
+## Phase 2: Draft
 
-収集した内容を、`colors` / `typography` / `rounded` / `spacing` / `components`ごとに表形式でまとめ、ユーザーに提示する。この段階ではYAML全体は書かず、値と簡単な用途説明（例: `primary: #1A1C1E` — 見出し・本文用の深いインク色）を並べる程度でよい。
+Summarize what you gathered in tables, by `colors` / `typography` / `rounded` / `spacing` / `components`, and show them to the user. Do not write the full YAML yet. Values with a short purpose note are enough (for example `primary: #1A1C1E` — deep ink color for headings and body).
 
-ユーザーからの修正指示を反映し、承認が得られるまで繰り返す。承認が得られたら次フェーズへ進む。
+Apply the user's corrections and repeat until approved. Then go to the next phase.
 
-## フェーズ3: 生成
+## Phase 3: Generate
 
-`references/spec.md` の仕様に厳密に従い、以下を生成する。
+Follow `references/spec.md` exactly and generate:
 
-- **YAML frontmatter**: `version: alpha`, `name`, `description`, `colors`（`primary`は必須）, `typography`, `rounded`, `spacing`, `components` を、承認されたドラフトに基づき記述。トークン名は英語（`primary`, `body-md`等）。可能な箇所は `{colors.primary}` のようなトークン参照を使い重複を避ける。
-- **Markdown本文**: 8セクション（Overview / Colors / Typography / Layout / Elevation & Depth / Shapes / Components / Do's and Don'ts）を規定順序で`##`見出しにより記述。本文の説明文は日本語で書く（トークン名自体は英語のまま）。関連情報がなければそのセクションは省略してよい。
-  - **Components**: フェーズ1で実際に検出できたコンポーネントを優先して記載する。検出が乏しい場合はbutton/input/card/chip/modal等の一般的なコンポーネントセットで補い、その旨が分かるようにする。
-  - **Do's and Don'ts**: 定めた主要な色の組み合わせ（例: 本文テキスト色×背景色）についてコントラスト比を計算し、WCAG AA基準（通常テキスト4.5:1、大きいテキスト3:1）を満たすか確認する。満たさない組み合わせがあれば「Don't」項目として明記し、代替案を提案する。
+- **YAML frontmatter:** `version: alpha`, `name`, `description`, `colors` (`primary` is required), `typography`, `rounded`, `spacing` and `components`, from the approved draft. Token names are English (`primary`, `body-md`). Use token references such as `{colors.primary}` where possible to avoid duplication.
+- **Markdown body:** the eight sections (Overview / Colors / Typography / Layout / Elevation & Depth / Shapes / Components / Do's and Don'ts) as `##` headings in the specified order. Write the prose in Japanese. Token names stay English. You may omit a section with no relevant information.
+  - **Components:** prefer the components you actually detected in Phase 1. If detection was thin, fill in with a common set (button, input, card, chip, modal) and make that clear.
+  - **Do's and Don'ts:** compute the contrast ratio for the main color pairs you set (body text color on background color, for example) and check them against WCAG AA (4.5:1 for normal text, 3:1 for large text). Write any pair that fails as a "Don't" item and propose an alternative.
 
-## フェーズ4: 保存
+## Phase 4: Save
 
-カレント作業ディレクトリ直下に `DESIGN.md` が既に存在するか確認する。
+Check whether `DESIGN.md` already exists directly under the current working directory.
 
-- **存在する場合**: 既存内容と新規生成内容の差分を提示し、上書きしてよいかユーザーに確認してから書き込む。
-- **存在しない場合**: そのまま新規作成する。
+- **If it exists:** show the diff between the existing content and the new content, and write only after the user confirms the overwrite.
+- **If it does not exist:** create it.
 
-保存後、生成した `DESIGN.md` のパスと概要（主要トークンの要約）をユーザーに報告する。
+After saving, report the path of the generated `DESIGN.md` and a summary of the main tokens.

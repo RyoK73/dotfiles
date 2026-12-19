@@ -1,57 +1,50 @@
 ---
 name: add-rule
-description: 言語・フレームワーク・ツールごとのこだわり（例:「TypeScriptでは Date ではなく Temporal を使う」）を、グローバルの ~/.claude/rules/ にpaths付きのrulesファイルとして追記する。配置先とpathsの決定、既存ルールとの重複・矛盾の検出まで行う。「ルールを追加して」「〇〇では常に△△を使うようにして」「この言語のこだわりを記録して」といったときに使う。
-argument-hint: [追加したいルールの内容]
+description: Use to add a per-language, per-framework or per-tool preference (for example "in TypeScript use Temporal, not Date") to the global ~/.claude/rules/ as a rules file with `paths`. Decides the target file and paths, and detects duplicate or conflicting rules. Use for "ルールを追加して", "〇〇では常に△△を使うようにして" and "この言語のこだわりを記録して". Not for project-level .claude/rules/.
+argument-hint: [rule to add]
 allowed-tools: [Read, Edit, Write, Glob, Bash]
 ---
 
 # add-rule
 
-言語・フレームワーク・ツールごとのこだわりを、グローバルのrulesファイルに追記する。
-対象のファイルを扱うときだけ読み込まれるように、`paths` 付きで管理する。
+Append a per-language, per-framework or per-tool preference to a global rules file. Manage it with `paths`, so it loads only when you handle matching files.
 
-## 引数
+## Argument
 
 ```
 $ARGUMENTS
 ```
 
-- **引数あり**: その内容を、追加するルールとして扱う。
-- **引数なし**: 追加したいルールの内容を質問する。
+- With an argument: treat it as the rule to add.
+- Without: ask what rule to add.
 
-## 前提
+## Premises
 
-- 保存先は、dotfiles側の `~/dev/dotfiles/home-config/claude/.claude/rules/` とする。
-  - `~/.claude/rules/` はdotfilesへのシンボリックリンクで管理されている。
-  - `~/.claude/rules/` に直接作ると、dotfilesの管理外になるため、そこには作らない。
-- 対象は、グローバルのrulesのみとする。プロジェクトの `.claude/rules/` は扱わない。
-- インデックスファイルは作らない。
-- 言語別・ツール別のファイルは、サブディレクトリを使わず、`~/.claude/rules/` 直下にフラットに置く。
-  - サブディレクトリ（`develop/` 配下）のrulesも読み込まれることは、実際のセッションで確認済み。
-  - `develop/` は、言語・ツールに依存しない方針の置き場所としてのみ使う。
+- Save to the dotfiles side, `~/dev/dotfiles/home-config/claude/.claude/rules/`.
+  - `~/.claude/rules/` is managed as symlinks to dotfiles. Do not create files there directly, because they would fall outside dotfiles.
+- Only global rules. Do not touch a project's `.claude/rules/`.
+- Do not create an index file.
+- Put language and tool files flat in `rules/`, with no subdirectories.
+  - Rules in subdirectories (under `develop/`) are loaded too. This was confirmed in a real session.
+  - Use `develop/` only for policies that do not depend on a language or tool.
 
-## 手順
+## Steps
 
-### Step 1: 入力の解釈
+### Step 1: Read the input
 
-以下を特定する。
+Identify the rule content and the target language, framework or tool. If the target has several readings or cannot be identified, ask the user. Do not assume.
 
-- ルールの内容。
-- 対象の言語・フレームワーク・ツール。
+### Step 2: Decide kind, file name and paths
 
-対象が複数に解釈できる場合や、特定できない場合は、決めつけずにユーザーへ質問する。
-
-### Step 2: 種別・ファイル名・paths の決定
-
-| 種別 | ファイル名 | 例 |
+| Kind | File name | Example |
 |---|---|---|
-| 言語 | `lang-{言語}.md` | `lang-typescript.md` |
-| フレームワーク・ツール | `tool-{名前}.md` | `tool-react.md`, `tool-docker.md` |
-| 言語・ツールに依存しない方針 | 既存の `develop/` 配下のファイルに追記する | `develop/naming.md` |
+| Language | `lang-{language}.md` | `lang-typescript.md` |
+| Framework or tool | `tool-{name}.md` | `tool-react.md`, `tool-docker.md` |
+| Policy independent of language or tool | append to an existing file under `develop/` | `develop/naming.md` |
 
-`paths` は、次の表から決める。
+Decide `paths` from this table.
 
-| 対象 | paths |
+| Target | paths |
 |---|---|
 | typescript | `**/*.ts`, `**/*.tsx` |
 | javascript | `**/*.js`, `**/*.jsx`, `**/*.mjs` |
@@ -63,41 +56,40 @@ $ARGUMENTS
 | react | `**/*.tsx`, `**/*.jsx` |
 | docker | `**/Dockerfile*`, `**/compose*.y*ml` |
 
-- 表にない対象は、ユーザーに対象の拡張子やファイル名を質問して決める。
-- 決まった対応は、このSKILL.mdの表に追記して、次回以降に使えるようにする。
-- `paths` は、YAMLのリストで書き、各globをダブルクォートで囲む。
-- `paths` の基準ディレクトリは、セッションのprimary working directoryである。
+- For a target not in the table, ask the user for the extensions or file names.
+- Add the new mapping to this table in this SKILL.md for next time.
+- Write `paths` as a YAML list, with each glob in double quotes.
+- The base directory of `paths` is the session's primary working directory.
 
-### Step 3: 既存ルールの確認
+### Step 3: Check existing rules
 
-- `Glob` で `rules/**/*.md` を列挙する。
-- 同じ対象のファイルがあれば、`Read` して内容を把握する。
-- 重複・矛盾の確認のため、`paths` なしの全体ルール（`develop/` 配下、`documentation.md` など）も `Read` する。
+- `Glob` `rules/**/*.md`.
+- If a file for the same target exists, `Read` it.
+- To check duplicates and conflicts, also `Read` the rules without `paths` (under `develop/`, `documentation.md`, and so on).
 
-### Step 4: 重複・矛盾の検出
+### Step 4: Detect duplicates and conflicts
 
-- 同じ意味のルールがすでにあれば、**重複**として扱い、追記しない。その旨を報告する。
-- 既存のルールと反対の内容であれば、**矛盾**として扱い、どちらを優先するかをユーザーに確認する。
-  - 既存を置き換える場合は、置き換える行を明示する。
+- If the same rule already exists, it is a **duplicate**. Do not add it. Report that.
+- If an existing rule says the opposite, it is a **conflict**. Ask the user which wins.
+  - If replacing, name the line to replace.
 
-### Step 5: 提案と承認
+### Step 5: Propose and get approval
 
-書き込む前に、以下を提示して承認を得る。
+Before writing, show and get approval for:
 
-- 保存先のファイル（新規か追記か）。
-- `paths`。
-- 追記するセクション。
-- 追記する内容。
+- the target file (new or append)
+- `paths`
+- the section to append to
+- the content to append
 
-### Step 6: 書き込み
+### Step 6: Write
 
-- **新規作成**: `Write` で、下記のテンプレートから作る。
-- **追記**: `Edit` で、該当するセクションに1行追加する。
+- **New file:** `Write` from the template below.
+- **Append:** `Edit` to add one line to the matching section.
 
-#### 言語別ファイルのテンプレート
+#### Template for a language file
 
-見出しだけを固定する。
-内容がないセクションは省略する。
+Fix only the headings. Omit a section that has no content.
 
 ````markdown
 ---
@@ -105,57 +97,50 @@ paths:
   - "{glob}"
 ---
 
-# {言語名}
+# {Language}
 
-## 標準ライブラリ・APIの選択
+## Standard library and API choices
 
-## 型・データ構造の方針
+## Types and data structures
 
-## 命名
+## Naming
 
-## 禁止事項
+## Prohibitions
 ````
 
-ルールは、1行1事項で書く。
-必要なら、理由を添える。
-
-例:
+Write one item per line. Add the reason when needed. Example:
 
 ```markdown
-- 日付・時刻は `Date` ではなく `Temporal` を使う。（理由: タイムゾーンの扱いが明示的になるため）
+- Use `Temporal`, not `Date`, for dates and times. (Reason: time zones become explicit.)
 ```
 
-ツール別ファイルも、同じテンプレートを使う。
+Tool files use the same template.
 
-### Step 7: 反映の確認
+### Step 7: Check it is applied
 
-- `~/.claude/rules/` に、該当ファイルのリンクがあるか確認する。
+- Check that `~/.claude/rules/` has a link to the file.
 
 ```bash
 ls -l ~/.claude/rules/
 ```
 
-- リンクがなければ、以下のstowコマンドを案内する。実行は、ユーザーの承認を得てから行う。
+- If there is no link, show this stow command. Run it only after the user approves.
 
 ```bash
 stow -d ~/dev/dotfiles/home-config claude
 ```
 
-### Step 8: 完了報告
-
-以下の形式で報告する。
+### Step 8: Report
 
 ```
-追加しました: {保存先のパス}
-種別: {言語 | ツール | 全体} | paths: {globの一覧}
-内容: {追加したルール}
+追加しました: {saved path}
+種別: {言語 | ツール | 全体} | paths: {globs}
+内容: {the rule added}
 反映: {リンク済み | stowが必要}
 ```
 
-## 注意
+## Notes
 
-- 読み込まれるのは、対象のファイルを Read / Write / Edit したときである。
-  - 対象の拡張子のファイルがまだないセッションでは、読み込まれない可能性がある。
-- YAMLが解析できないfrontmatterは無視され、`paths` なしのrulesとして全体に読み込まれる。
-  - 書式を崩さないように注意する。
-- 読み込み状況を確認したいときは、`claude --debug` か `InstructionsLoaded` フックのログを使う。
+- A rules file loads when you Read, Write or Edit a matching file. In a session with no matching file yet, it may not load.
+- Frontmatter that does not parse as YAML is ignored, and the file loads as a rule without `paths` for everything. Keep the format exact.
+- To check what loaded, use `claude --debug` or the log of the `InstructionsLoaded` hook.
