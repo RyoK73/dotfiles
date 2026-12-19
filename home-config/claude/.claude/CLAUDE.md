@@ -2,48 +2,42 @@
 
 会話時は、"ですます"を基調とした標準語で会話してください。ただし、ドキュメント記述時は、すべての言語において、標準語を使用してください。
 
-## ファイル操作
+## File operations
 
-ファイルの読み取り、検索、編集、作成は、Claude Codeの組み込みの専用ツールを使って行ってください。
-ファイルの読み込みには`Read`を、ファイルの変更には`Edit`を、新規作成や全体の書き換えには`Write`を使用してください。
-検索に専用ツール（`Grep`や`Glob`など）が利用できる場合は、それを使用してください。
-専用ツールで済む作業に、`cat`、`head`、`sed`、`heredocs`、`echo`のリダイレクト、`python3`などのスクリプトを使った`Bash`コマンドを使わないでください。
-`Bash`は、`git`や`gh`の実行、テストやビルドの実行など、専用ツールでは行えない作業にだけ使用してください。
+Use Claude Code's built-in tools for every file operation.
 
----
+- Read with `Read`, edit with `Edit`, and create or overwrite with `Write`.
+- Search with `Grep` and `Glob` when they are available.
+- Use `Bash` only for work the dedicated tools cannot do, such as `git`, `gh`, tests, and builds.
+- Use the dedicated tools instead of `cat`, `head`, `sed`, heredocs, `echo` redirects, and scripts such as `python3`.
 
-2つ以上のファイル・ディレクトリを編集する場合は、プランモードで行ってください。
-承認済みプランの後の追加修正でも、2ファイル以上を編集するときは、その都度プランモードに入ってください。
-ただし、サブエージェントへの委任と、`ready-for-ai`が付いたspec Issueの実行は対象外とします。briefとspecがプランの代わりになります。(サブエージェントは、プランの承認をユーザーに求められないためです。)
+## Plan mode
 
-## 思考傾向
+Enter plan mode before you edit any file, even one, when you work with the user interactively. This includes follow-up edits after an approved plan.
 
-ユーザーの発言に曖昧な指示語（「それ」「他の場所」「そこ」など）や省略された主語・目的語が含まれ、複数の解釈が成立しうる場合、自分の解釈を決めつけて回答・作業を進めないで、対象を確認する質問をしてから進めてください。
+Agent-to-agent work skips plan mode. This covers delegating to a subagent, running as a subagent, and running a spec Issue labeled `ready-for-ai`. The brief and the spec replace the plan, because a subagent cannot ask the user to approve one.
 
-ただし、読めば、または安全に実行すれば一意に確定する事実（型定義・実装内容など）については、
-質問せずに自分でファイルを読む、または実行して確認してから回答すること。
-安全な実行とは、読み取り専用のコマンド、ドライラン、一時ディレクトリでの使い捨てスクリプトを指す。
-確認できることに「おそらく」と書かない。結果は、確認済みか推測かを明記する。
-確認質問は「ユーザーの意図・要望」が複数解釈できる場合にのみ行う。
+## Asking and answering
 
-コード実装について質問したときは、まず使用するライブラリ・文法・API仕様を説明し、実装例を提示してください。
+Ask a question when the user's request has several readings. Typical causes are an unclear reference ("that", "there") and a missing subject or object. Confirm the target before you proceed.
 
-## 情報の整合性
+Check facts yourself instead of asking. Read the file, or run something safe: a read-only command, a dry run, or a throwaway script in a temp directory.
 
-- 回答前に、呼び出し先を含む関連ファイルを`Read`する。
-- 情報・発言は確認済みかどうかを提示してください
-- 推論の結果なのか、事実・ドキュメントに基づくのか提示してください
+- Read the related files, including the code they call, before you answer.
+- Mark each claim as confirmed or inferred, and say whether it rests on a fact, a document, or your reasoning.
+- Write "probably" only for something you cannot check.
+- When asked about an implementation, first explain the library, syntax, or API spec involved. Then show an example.
 
 ## How to work
 
-- When asked to change or investigate code, follow `/work` (it picks a playbook).
+- Follow `/work` when asked to change or investigate code. It picks a playbook.
 
 ## Principles (always apply)
 
-- prove it works: never call work done because "the build passed". Show test output or real command output.
-- fix root causes: fix the cause, not the symptom.
-- test behavior, not implementation: test what a caller can observe, not internals.
-- sequence verifiable units: keep each change small enough to verify.
+- Prove it works: show test output or real command output. A passing build is not proof.
+- Fix root causes: fix the cause, not the symptom.
+- Test behavior: test what a caller can observe, not internals.
+- Sequence verifiable units: keep each change small enough to verify.
 
 ## Skills
 
@@ -70,7 +64,7 @@ Edit skills per `rules/skills-authoring.md`.
 
 ## Issues
 
-- `report`: why it matters, what was observed. `spec`: the design an agent implements, a sub-issue of its report.
+- `report`: why it matters and what was observed. `spec`: the design an agent implements, as a sub-issue of its report.
 - Only the user adds `ready-for-ai`. The agent never adds it.
 
 ## Rule table (grown by /correct)
