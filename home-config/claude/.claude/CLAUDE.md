@@ -54,7 +54,7 @@ Check facts yourself instead of asking. Read the file, or run something safe: a 
 | /interview         | The shared interview method (used by grill, grill-tdd, pr-review)                |
 | /grill             | Interview about a plan, then plan mode and execute                               |
 | /grill-tdd         | Interview, fix the test items, save the spec, then implement or hand over        |
-| /create-issue      | Create or update a report or spec Issue                                          |
+| /create-issue      | Create or update a report, feature or spec Issue                                 |
 | /pr-review         | Review the branch before a PR, then draft the PR                                 |
 | /prove-it-works    | Verify against the real thing before saying done (called by work)                |
 | /reflect           | Feed a session's learnings back into skills                                      |
@@ -64,7 +64,7 @@ Edit skills per `rules/skills-authoring.md`.
 
 ## Issues
 
-- `report`: why it matters and what was observed. `spec`: the design an agent implements, as a sub-issue of its report.
+- `report`: why it matters and what was observed. `feature`: a wanted capability whose design is not decided. `spec`: the design an agent implements, as a sub-issue of its report or feature.
 - Only the user adds `ready-for-ai`. The agent never adds it.
 
 ## Rule table (grown by /correct)

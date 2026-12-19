@@ -28,7 +28,7 @@
 |---|---|---|
 | /git-commit | [wip（省略可）] | ステージ済みの変更から `~/.gitmessage` 準拠の英語コミットメッセージ案を作り、確認後にコミット。複数の目的・種類の変更は、基準（単独で成り立つ・revertの単位・Whyとtype）に沿ってコミットを分割する案を作る。`wip` を渡すと作業途中のコミットにする。pushは対象外 |
 | /pr-review | [PRタイトルのヒント] | 変更の意図・設計を壁打ちし、6観点(セキュリティ・可読性・パフォーマンス・影響範囲・エラーハンドリング・テスト)でレビュー後にPR下書き作成。指摘には根拠（確認済み / 推測）を付ける。レビューの手順は `pr-review/parts/review-diff.md`、レポートの書式は `parts/report-format.md`、PR本文は `parts/pr-draft.md`。レポートは `<repo>.worktree/pr-reviews/{日時}_{branch}.md` にも保存（リポジトリ外）。同じブランチの前回レポートがあれば、未修正の指摘の確認から再開できる。Issueにする指摘は、既存のopen Issueと照合して「新規 / 重複 / 追加 / 更新」を一覧で承認後、`/create-issue` で1件ずつ、案の承認を得て実行。レポートとIssueは日本語、PRは英語 |
-| /create-issue | [report \| spec] [Issueにしたい内容] | GitHub Issueを1件作成・更新。種類は `report`（なぜ重要か・何を観察したか）と `spec`（エージェントが実装する設計。reportのsub-issue）。既存のopen Issueと照合し、新規 / 重複(何もしない) / 追加(コメント) / 更新(本文編集)を選べる。他スキル（`/pr-review` など）から呼ばれた場合も、案の承認は省略しない。`ready-for-ai` は、ユーザーだけが付ける |
+| /create-issue | [report \| feature \| spec] [Issueにしたい内容] | GitHub Issueを1件作成・更新。種類は `report`（なぜ重要か・何を観察したか）、`feature`（実装したい機能の要望。設計は未定）、`spec`（エージェントが実装する設計。reportまたはfeatureのsub-issue）。既存のopen Issueと照合し、新規 / 重複(何もしない) / 追加(コメント) / 更新(本文編集)を選べる。他スキル（`/pr-review` など）から呼ばれた場合も、案の承認は省略しない。`ready-for-ai` は、ユーザーだけが付ける |
 
 ## 理解・文章
 
