@@ -1,25 +1,40 @@
-# <type>(<scope>): <subject>  (50文字以内、簡潔に)
-# 空行必須
-
-# ===== Option =====
-# Why
-# - なぜこの変更が必要か
+# ==== Format ====
+# <type>(<scope>): <emoji> <subject> (50 characters or fewer)
 #
-# What
-# - 何を変更したか
+# Why:
+# - Why this change is needed: the problem or the goal.
+# What:
+# - What changed: the approach in a few bullets, not a file list.
 #
-# (本文は72文字で折り返す)
-
-# 関連Issue番号など (例: Closes #123)
-
-# ===== type一覧 =====
-# feat: 新機能
-# fix: バグ修正
-# refactor: リファクタリング
-# docs: ドキュメントのみの変更
-# test: テスト追加・修正
-# chore: ビルド・補助ツール関連
-# wip: 作業の途中 作業中のタスクを箇条書きにしてコミット
-
-#===== Caution =====
-# 件名も本文も、すべて英語で書く。
+# (Wrap body lines at 72 characters.)
+#
+# <trailers>
+#
+# The type stays at the very start of the line, and the emoji follows the colon.
+# That keeps tools that read Conventional Commits working.
+#
+# Example:
+#   fix(auth): 🐛 refresh the token before it expires
+#
+#   Why:
+#   - Requests failed with 401 when a session outlived its token.
+#   What:
+#   - Refresh the token 60 seconds before it expires.
+#   - Retry the failed request once after a refresh.
+#
+#   Verified: pnpm test auth (12 passed)
+#   Closes #123
+#
+# ==== Types ====
+# feat:     ✨ A new feature for the user
+# fix:      🐛 A bug fix
+# docs:     📝 Documentation only
+# style:    🎨 Formatting or lint fixes. No change in meaning
+# refactor: ♻️ Restructure code. No change in behavior
+# perf:     ⚡️ Make it faster or lighter. No change in behavior
+# test:     ✅ Add or fix tests only
+# build:    📦️ Build system, packaging, dependency updates
+# ci:       👷 CI configuration and scripts
+# chore:    🔧 Config and tooling that fit no other type
+# revert:   ⏪️ Undo an earlier commit. Name that commit in the body
+# wip:      🚧 Work in progress. List the tasks in progress as bullets in the body
