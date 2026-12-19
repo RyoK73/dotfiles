@@ -39,6 +39,7 @@
 | /teach | [理解したい対象] | `/how` と `/why` を実行し、1つの分かりやすい説明にまとめる。`disable-model-invocation` |
 | /bro | | 直前の返答を、専門用語なしの平易な言葉で言い直す。`disable-model-invocation` |
 | /unslop | | 文章から、AIらしい癖を取り除く。`disable-model-invocation` |
+| /write-docs-en | | READMEやdocsなど、英語のドキュメントを書く・直すときに、文体の規約(`~/.claude/rules/documentation-en.md`)に従わせる。最後に `/unslop` を通す。モデルが自動でも呼ぶ |
 | /check-document-en | [チェックしたい英文] | 自分で書いた英文(コミットメッセージ・コードコメント・READMEなど)の文法・自然さをチェック。修正文→追記案→指摘の順で出力。alias `cce` からも起動できる |
 
 ## 改善・設定
@@ -80,6 +81,7 @@
 - `~/.claude/skills/teach/SKILL.md`
 - `~/.claude/skills/bro/SKILL.md`
 - `~/.claude/skills/unslop/SKILL.md`
+- `~/.claude/skills/write-docs-en/SKILL.md`
 - `~/.claude/skills/check-document-en/SKILL.md`
 - `~/.claude/skills/reflect/SKILL.md`
 - `~/.claude/skills/correct/SKILL.md`
