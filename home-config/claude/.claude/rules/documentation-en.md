@@ -1,10 +1,8 @@
 ---
+title: "English writing style: scannable text"
 paths:
-  - "**/README.md"
-  - "**/docs/**/*.md"
+  - "**/*.md"
 ---
-
-## English writing style: scannable text
 
 - Put the conclusion in the first line.
 - Write one message per sentence. Keep sentences short.
