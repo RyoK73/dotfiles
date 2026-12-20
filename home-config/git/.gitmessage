@@ -1,8 +1,9 @@
 # ==== Format ====
-# <type>(<scope>): <emoji> <subject> (50 characters or fewer)
+# <emoji><type>(<scope>): <Subject> (50 characters or fewer)
 #
 # Why:
 # - Why this change is needed: the problem or the goal.
+#
 # What:
 # - What changed: the approach in a few bullets, not a file list.
 #
@@ -14,10 +15,11 @@
 # That keeps tools that read Conventional Commits working.
 #
 # Example:
-#   fix(auth): 🐛 refresh the token before it expires
+#   🐛fix(auth): Refresh the token before it expires
 #
 #   Why:
 #   - Requests failed with 401 when a session outlived its token.
+#
 #   What:
 #   - Refresh the token 60 seconds before it expires.
 #   - Retry the failed request once after a refresh.
