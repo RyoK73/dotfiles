@@ -35,6 +35,7 @@
       "Bash(gh label create*)",
       "Bash(gh label edit*)",
       "Bash(for *)",
+      "Bash(~/.claude/scripts/push-branch *)",
       "Edit($HOME/.claude/discussion-history)",
       "Edit(~/**/*.worktree/brief/*.md)",
       "Edit(~/**/*.worktree/grill-me/*.md)",
@@ -48,7 +49,7 @@
       "Bash(sed -i*)",
       "Bash(sh -c*)",
       "Bash(rm -rf*)",
-      "Bash(*git push *)",
+      "Bash(*git*push*)",
       "Bash(*git pr create *)",
       "Bash(cat*)"
     ],
@@ -109,6 +110,11 @@
           {
             "type": "command",
             "command": "~/.claude/hooks/block-cat.sh",
+            "timeout": 5
+          },
+          {
+            "type": "command",
+            "command": "~/.claude/hooks/deny-raw-git-push.sh",
             "timeout": 5
           }
         ]

@@ -1,0 +1,42 @@
+#!/bin/bash
+# push-branch — デフォルトブランチ以外のブランチを、通常のpushで origin に送る。
+#
+# 使い方: push-branch <branch>
+#
+# エージェントが確認なしでpushできる唯一の経路にする。
+# 安全かどうかをコマンド文字列から推測せず、このスクリプトが固定の形のgitコマンドを組み立てる。
+# - 宛先は origin の同名ブランチに固定する（完全修飾のrefspecで、別名や設定による宛先の変更を防ぐ）。
+# - 強制pushにはならない（履歴が分岐していれば git が拒否する）。
+# - デフォルトブランチ（main、master、origin/HEAD が指すブランチ）は拒否する。
+#   デフォルトブランチや強制pushは、ユーザーが手動で実行する。
+set -euo pipefail
+
+fail() {
+	echo "push-branch: $1" >&2
+	exit "${2:-1}"
+}
+
+if [[ $# -ne 1 ]]; then
+	fail "使い方: push-branch <branch>" 2
+fi
+
+branch="$1"
+
+if [[ ! "$branch" =~ ^[A-Za-z0-9][A-Za-z0-9._/-]*$ ]]; then
+	fail "ブランチ名に使えない文字が含まれています: $branch"
+fi
+if ! git check-ref-format "refs/heads/$branch"; then
+	fail "ブランチ名として正しくありません: $branch"
+fi
+
+remote_head=$(git symbolic-ref --short -q refs/remotes/origin/HEAD 2>/dev/null || true)
+remote_head="${remote_head#origin/}"
+if [[ "$branch" == "main" || "$branch" == "master" || (-n "$remote_head" && "$branch" == "$remote_head") ]]; then
+	fail "デフォルトブランチ ($branch) へのpushは、ユーザーが手動で実行してください。"
+fi
+
+if ! git show-ref --verify --quiet "refs/heads/$branch"; then
+	fail "ローカルにブランチが存在しません: $branch"
+fi
+
+exec git push -u origin -- "refs/heads/$branch:refs/heads/$branch"
