@@ -48,7 +48,6 @@
       "Bash(sed -i*)",
       "Bash(sh -c*)",
       "Bash(rm -rf*)",
-      "Bash(*git push *)",
       "Bash(*git pr create *)",
       "Bash(cat*)"
     ],
@@ -109,6 +108,11 @@
           {
             "type": "command",
             "command": "~/.claude/hooks/block-cat.sh",
+            "timeout": 5
+          },
+          {
+            "type": "command",
+            "command": "~/.claude/hooks/guard-git-push.sh",
             "timeout": 5
           }
         ]
