@@ -39,36 +39,7 @@ Check facts yourself instead of asking. Read the file, or run something safe: a 
 - Test behavior: test what a caller can observe, not internals.
 - Sequence verifiable units: keep each change small enough to verify.
 
-## Skills
-
-| Call               | Use it when                                                                      |
-| ------------------ | -------------------------------------------------------------------------------- |
-| /work              | Entry point for fix, add, investigate, note, spec, or `#N`. Routes to a playbook |
-| /in-your-own-words | Have the agent restate your goal before it starts                                |
-| /how               | Understand how something works                                                   |
-| /why               | Understand the history and reasoning                                             |
-| /teach             | Combine how and why into one explanation that lands                              |
-| /bro               | Re-explain the last reply in plain language                                      |
-| /unslop            | Strip AI tells from writing                                                      |
-| /tdd               | Test first: bug mode, or spec mode from approved test items                      |
-| /interview         | The shared interview method (used by grill, grill-tdd, pr-review)                |
-| /grill             | Interview about a plan, then plan mode and execute                               |
-| /grill-tdd         | Interview, fix the test items, save the spec, then implement or hand over        |
-| /create-issue      | Create or update a report, feature or spec Issue                                 |
-| /pr-review         | Review the branch before a PR, then draft the PR                                 |
-| /prove-it-works    | Verify against the real thing before saying done (called by work)                |
-| /reflect           | Feed a session's learnings back into skills                                      |
-| /correct           | Make a repeated mistake impossible with structure                                |
-
-Edit skills per `rules/skills-authoring.md`.
-
 ## Issues
 
 - `report`: why it matters and what was observed. `feature`: a wanted capability whose design is not decided. `spec`: the design an agent implements, as a sub-issue of its report or feature.
 - Only the user adds `ready-for-ai`. The agent never adds it.
-
-## Rule table (grown by /correct)
-
-| Rule                                                                    | What enforces it                                           |
-| ----------------------------------------------------------------------- | ---------------------------------------------------------- |
-| (example) Go through the repository layer, never the DB client directly | (an empty cell is a repeat: fill it with a lint or a test) |
