@@ -12,10 +12,10 @@ Verify every output by checking the real thing directly: run the feature, read t
 1. Run the existing tests and paste the result (counts and any failures).
 2. For a bug, show the failing test or repro command before the fix and the passing result after it.
 3. Run the changed function or command for real and show its output.
-4. Anything these steps cannot check (for example how a screen looks) is stated as not verified.
+4. State as "not verified" anything these steps cannot check, for example how a screen looks.
 
 ## Reporting
 
 - Show the command you ran and its output, verbatim.
-- Separate what you verified from what you did not. Never present an unchecked thing as checked.
+- Separate what you verified from what you did not. Label every unchecked item as unchecked.
 - Script a check you will repeat, so a rerun is one command.

@@ -21,9 +21,9 @@ $ARGUMENTS
 ## Premises
 
 - Save to the dotfiles side, `~/dev/dotfiles/home-config/claude/.claude/rules/`.
-  - `~/.claude/rules/` is managed as symlinks to dotfiles. Do not create files there directly, because they would fall outside dotfiles.
-- Only global rules. Do not touch a project's `.claude/rules/`.
-- Do not create an index file.
+  - `~/.claude/rules/` holds symlinks to dotfiles. A file created there directly falls outside dotfiles.
+- Handle global rules only. Leave a project's `.claude/rules/` alone.
+- Create no index file.
 - Sort files into three directories under `rules/`. Rules in subdirectories are loaded too.
   - `languages/`: one file per language.
   - `tools/`: one file per framework or tool.

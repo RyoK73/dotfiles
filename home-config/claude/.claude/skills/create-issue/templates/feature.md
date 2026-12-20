@@ -12,7 +12,7 @@
 
 ## Ideas and constraints
 
-(rough ideas, constraints, things to avoid; mark anything unconfirmed as a guess)
+(rough ideas, constraints, things to avoid. Mark anything unconfirmed as a guess)
 
 ## Related code
 

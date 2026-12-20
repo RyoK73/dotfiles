@@ -123,7 +123,7 @@ Fatal criteria:
 4. An irreversible side effect (for example a destructive production DB migration).
 
 - A High finding is always class Fatal. Never give High to a finding outside criteria 1 to 4.
-- Always attach decision material (measured values, scope of impact, how to reproduce) to a "Needs judgment" finding. Example: "freezes 2 seconds on this operation" leans fatal; "0.3 seconds more latency" leans non-fatal.
+- Always attach decision material (measured values, scope of impact, how to reproduce) to a "Needs judgment" finding. Example: "freezes 2 seconds on this operation" leans fatal. "0.3 seconds more latency" leans non-fatal.
 - Humans judge the degree. You propose the class and a recommendation. You do not decide for them.
 
 ## 8. Fix on the branch, or make an Issue

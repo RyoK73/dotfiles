@@ -37,8 +37,8 @@ or
 - Order the files as in `git diff origin/main..HEAD --stat`.
 - Within a file, order by severity: High, Medium, Low.
 - A finding across several files goes in the table of its main file. Name the related files in the finding.
-- A file with no findings gets "no findings" under its heading, and no table.
-- List files you excluded (generated files, lock files) at the end: `Excluded: <file> (reason)`.
+- Write "no findings" under the heading of a file with no findings, without a table.
+- List excluded files (generated files, lock files) at the end: `Excluded: <file> (reason)`.
 
 ## Saved file
 

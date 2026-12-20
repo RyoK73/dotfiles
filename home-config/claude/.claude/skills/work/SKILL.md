@@ -16,8 +16,8 @@ Route the request to one playbook and follow its steps. You are the orchestrator
    | Issue number or URL, label `spec` and `ready-for-ai` | `playbooks/issue-run.md` |
    | Issue number or URL, label `report` or `feature` | `playbooks/issue-draft.md` (make its spec) |
    | Decisions needed before building (spec, tests, scope) | `playbooks/issue-draft.md` |
-   | "Note this", "I found a bug", an observation to keep | `create-issue` with kind `report`. No playbook |
-| "I want this feature", an idea for a capability to keep | `create-issue` with kind `feature`. No playbook |
+      | "Note this", "I found a bug", an observation to keep | `create-issue` with kind `report`. No playbook |
+   | "I want this feature", an idea for a capability to keep | `create-issue` with kind `feature`. No playbook |
    | Something is broken | `playbooks/bug-fix.md` |
    | A new behavior | `playbooks/feature.md` |
    | Understand how or why, no code change | `playbooks/investigation.md` |
@@ -34,6 +34,6 @@ If the user asks for tests first, follow `tdd`. If the tests themselves define t
 
 ## Notes
 
-- Try before you ask. If reading the code or a safe run (read-only command, dry run, throwaway script in a temp directory) can settle a fact, do that. Ask the user only about intent. Never write "probably" for something you could check.
-- Don't add steps the playbook lacks. Propose them to the user.
+- Try before you ask. Settle a fact by reading the code or by a safe run (read-only command, dry run, throwaway script in a temp directory). Ask the user only about intent. Write "probably" only for what you cannot check.
+- Follow the playbook's steps as written. Propose any extra step to the user.
 - Report verification as raw command output.

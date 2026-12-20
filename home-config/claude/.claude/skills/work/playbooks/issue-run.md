@@ -23,8 +23,13 @@ For a small `risk:low` spec you may do the work yourself without delegates.
 
 ## Review loop
 
-5. Spawn an `inspector` as the **reviewer** (brief C below). Fix the items it marks "fix on branch" by spawning the implementer again with those items. Review again with a fresh inspector. Repeat until none remain. Stop after 3 rounds and report what is left.
-6. Findings that belong in a separate Issue are not created. List them as "Proposed Issues". Findings of class "needs judgment" follow the inspector's recommendation. Name them, with the call you made, in the report so the user can overrule.
+5. Spawn an `inspector` as the **reviewer** (brief C below).
+   - Fix the items it marks "fix on branch": spawn the implementer again with those items.
+   - Review again with a fresh inspector. Repeat until none remain.
+   - Stop after 3 rounds and report what is left.
+6. Sort the remaining findings.
+   - Findings that belong in a separate Issue: list them as "Proposed Issues". Create no Issue.
+   - Findings of class "needs judgment": follow the inspector's recommendation. Name each one in the report with the call you made, so the user can overrule.
 
 ## Hand back
 

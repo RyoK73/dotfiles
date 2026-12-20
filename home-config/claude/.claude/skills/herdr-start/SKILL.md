@@ -6,9 +6,11 @@ argument-hint: [feature description or spec Issue number (optional)]
 
 # herdr-start
 
-Create a git worktree and a herdr workspace for one feature. The new workspace starts Claude Code, which reads the brief and begins `/grill-tdd`. `~/.claude/herdr/plant.sh` does the work. This skill only decides the scope, gets the branch name approved, and writes the brief.
+Create a git worktree and a herdr workspace for one feature. The new workspace starts Claude Code, which reads the brief and begins `/grill-tdd`.
 
-State facts from the current code. An Issue is a definition made at some past time and may differ from the code today, so treat it as intent only.
+`~/.claude/herdr/plant.sh` does the work. This skill decides the scope, gets the branch name approved, and writes the brief.
+
+State facts from the current code. Treat an Issue as intent only: it was written at some past time and may differ from the code today.
 
 ## Pre-check
 
@@ -32,7 +34,12 @@ Read the current code first. Interview from what you read.
 
 Then follow `interview`. Target: the scope of one branch (what it includes and what goes to another branch). Stop condition: the confirmed scope. Leave design details and test items to `grill-tdd`.
 
-**Issue mode.** If the argument is an Issue number, check its labels. If it is a `spec` with `ready-for-ai`, skip the interview. The Issue is the spec. Still do items 1 and 3, compare the Issue with the code, and put every difference in the brief. Then do Steps 2 to 5, and pass the Issue number in Step 4 so the new workspace starts with `/work #<N>` instead of `/grill-tdd`. Any other Issue is only intent, so interview as above.
+**Issue mode.** If the argument is an Issue number, check its labels.
+
+- A `spec` with `ready-for-ai` is the spec itself, so skip the interview.
+- Still do items 1 and 3. Compare the Issue with the code, and put every difference in the brief.
+- Then do Steps 2 to 5. Pass the Issue number in Step 4, so the new workspace starts with `/work #<N>` instead of `/grill-tdd`.
+- Any other Issue is only intent. Interview as above.
 
 ### Step 2: Branch name
 

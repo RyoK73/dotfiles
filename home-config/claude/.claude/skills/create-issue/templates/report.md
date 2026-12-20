@@ -4,7 +4,7 @@
 
 ## What was observed / the idea
 
-(facts first; mark anything unconfirmed as a guess)
+(facts first. Mark anything unconfirmed as a guess)
 
 ## Suspected location
 

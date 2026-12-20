@@ -6,7 +6,9 @@ argument-hint: [wip]
 
 # git-commit
 
-Read the staged changes and draft a commit message that follows `~/.gitmessage`. Commit after the user approves. If something is staged, respect the user's staging and do not change it with `git add` or `git reset`. Only when nothing is staged does this skill choose the target and stage it (step 1). Never push.
+Read the staged changes, draft a commit message that follows `~/.gitmessage`, and commit after the user approves. Never push.
+
+Staging: if something is staged, keep the user's staging as is. Do not run `git add` or `git reset`. Only when nothing is staged does this skill choose the target and stage it (step 1).
 
 ## Steps
 
@@ -43,8 +45,9 @@ git add -- <path>...
 ### 2. Decide whether to split
 
 Check whether the staged changes mix unrelated content. If they do, add a line to the step 3 draft: "無関係な変更が混ざっているようです". The user decides whether to split.
-Do not split changes the user staged, and do not change them with `git add` or `git reset`. To split, the user restages and calls this skill again.
-For files this skill staged, you may unstage with `git restore --staged -- <path>` when the user asks.
+
+- Leave the changes the user staged as they are. To split them, the user restages and calls this skill again.
+- Unstage a file this skill staged with `git restore --staged -- <path>` when the user asks.
 
 **Criteria for one commit or several, across several files**
 
@@ -114,8 +117,9 @@ By default, do not check out each commit alone and run tests. State "各コミ�
 ### 6. If the commit fails
 
 If a pre-commit hook or similar fails, report the error. If the cause can be fixed automatically, such as formatting, propose the fix and get the user's approval.
-Restage after the fix: the user does it for changes the user staged. This skill may do it with `git add -- <path>` for changes this skill staged.
-Never use `--no-verify`.
+
+- Restage after the fix. The user restages the changes the user staged. This skill restages its own changes with `git add -- <path>`.
+- Never use `--no-verify`.
 
 ### 7. Next flow
 

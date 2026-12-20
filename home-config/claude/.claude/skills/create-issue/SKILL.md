@@ -24,7 +24,10 @@ Write Issue titles, bodies and comments in Japanese. Break the line after each `
 2. Read the topic from the arguments and the conversation. Read the code to confirm facts. Do not ask the user what the code can answer.
 3. Find existing open Issues of the same kind: `gh issue list --state open --label <kind> --json number,title,body`. Judge: **new**, **duplicate** (do nothing), **add** (comment with missing information), **update** (edit a stale body). Ask the user to confirm the judgment.
 4. Draft from the template. Mark guesses as guesses. Write only confirmed facts as facts.
-5. Show the draft (new: title, labels, body; add: the comment; update: before and after). Create, comment or edit only after approval.
+5. Show the draft, then act only after approval.
+   - New: show the title, labels and body, then create the Issue.
+   - Add: show the comment, then post it.
+   - Update: show the body before and after, then edit it.
 6. For a spec with a parent report or feature #A: link it as a sub-issue of #A (`gh issue create --parent A`, needs gh 2.94.0 or later). If that is unavailable, put `Refs #A` in the body.
 7. Write the body to a scratch file and pass it with `--body-file`. Report the action, the number and the URL.
 

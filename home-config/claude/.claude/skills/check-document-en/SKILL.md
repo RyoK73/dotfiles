@@ -53,7 +53,7 @@ These are typical points, not a complete list.
 - Are procedure sentences consistently imperative?
 - Is the term for the same thing spelled consistently?
 
-If you find no problem, do not invent one. Say only "問題ありません" and stop.
+If you find no problem, say only "問題ありません" and stop.
 
 ## Output
 

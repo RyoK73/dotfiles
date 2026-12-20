@@ -27,7 +27,7 @@ Write the title and body of a draft PR, get approval, then create it. Used by `p
 
 ## Changes
 
-{bullets, concrete; may be grouped by file}
+{concrete bullets, optionally grouped by file}
 
 - Add {target}: {summary}
 - Create {target}: {summary}

@@ -4,9 +4,11 @@ description: Use to create or update a DESIGN.md in the current directory, in Go
 argument-hint: [reference UI, service name or URL (optional)]
 ---
 
-DESIGN.md is a self-contained format that tells AI agents about a brand and design system. It has two parts: YAML frontmatter (machine-readable tokens) and Markdown prose (human-readable explanation). The full spec is in `references/spec.md`: the token schema, the definitions and order of the eight sections, and examples. **Read `references/spec.md` once before you start generating.**
+DESIGN.md is a self-contained format that tells AI agents about a brand and design system. It has two parts: YAML frontmatter (machine-readable tokens) and Markdown prose (human-readable explanation).
 
-Work through four phases in order. Do not skip any.
+The full spec is in `references/spec.md`. It holds the token schema, the definitions and order of the eight sections, and examples. **Read `references/spec.md` once before you start generating.**
+
+Work through the four phases in order.
 
 ## Phase 1: Gather
 
@@ -23,7 +25,7 @@ If sources conflict (the codebase values disagree with the mood of the reference
 
 ## Phase 2: Draft
 
-Summarize what you gathered in tables, by `colors` / `typography` / `rounded` / `spacing` / `components`, and show them to the user. Do not write the full YAML yet. Values with a short purpose note are enough (for example `primary: #1A1C1E` — deep ink color for headings and body).
+Summarize what you gathered in tables, by `colors` / `typography` / `rounded` / `spacing` / `components`, and show them to the user. Write the full YAML in the next phase. A value with a short purpose note is enough here (for example `primary: #1A1C1E`, a deep ink color for headings and body).
 
 Apply the user's corrections and repeat until approved. Then go to the next phase.
 

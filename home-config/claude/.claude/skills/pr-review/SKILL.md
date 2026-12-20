@@ -19,7 +19,10 @@ Read the change, interview the user about intent and design, report the findings
    ```
    - None: go to step 3.
    - Found: `Read` the newest. Ask "continue from the last review" or "review from the start".
-   - **Continue:** do step 3 without the confirmation. Skip step 4 (the intent was settled last time). Check the unfixed `- [ ] fixed` findings as in step 9. Review only commits after the saved time (taken from `YYYY-MM-DD_HHMM` in the file name), through steps 5 to 7. Do not check or list findings already made into Issues again. Carry only their numbers into Known Issues of step 10.
+   - **Continue:** the intent was settled last time, so skip step 4 and the confirmation in step 3.
+     1. Check the unfixed `- [ ] fixed` findings as in step 9.
+     2. Review only the commits after the saved time (taken from `YYYY-MM-DD_HHMM` in the file name), through steps 5 to 7.
+     3. Leave findings already made into Issues alone. Carry only their numbers into Known Issues of step 10.
    - **From the start:** ignore the previous report.
 3. **Understand the change.** Follow `parts/review-diff.md` steps 2 and 3. Show your reading and ask "is this reading right?" Wait for the answer.
 4. **Interview.** Follow `interview`. Target: why each change was made, meaning its intent and its design decisions. Stop condition: you judge it deep enough and the user agrees to move on. If the user says "I don't know", offer your reading as a hypothesis.

@@ -14,10 +14,10 @@ Follow `interview`. Target: the design of the feature and its file layout. Stop 
 
 For the high-risk parts only. The test items are a spec the user decides. Do not fill them in by guessing.
 
-- Write no test code yet. Produce the list of items as a table: input or condition, expected result.
+- Write the items as a table of input or condition and expected result. Hold the test code for later.
 - Include normal cases, boundaries, and error cases.
 - Present the whole list at once for review. This is the one exception to "one question at a time".
-- If an expected result is unclear, ask. Do not guess.
+- Ask when an expected result is unclear.
 - The approved list is the confirmed spec.
 - Low-risk parts get no test items. Say so at the end of the list.
 

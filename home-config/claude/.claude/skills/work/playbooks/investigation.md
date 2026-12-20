@@ -1,6 +1,6 @@
 # Investigation
 
-Answer how or why from evidence. Read-only: no code changes.
+Answer how or why from evidence. This playbook is read-only.
 
 1. Read the code the question is about. For "how does it work", follow `how`. For motivation or history, follow `why`.
 2. Write the answer in this shape:
@@ -12,6 +12,6 @@ Answer how or why from evidence. Read-only: no code changes.
 4. If the question's premise looks wrong, say so before answering.
 5. Write the reply through `unslop`.
 
-No code changes. If the investigation shows a change is needed, tell the user and switch to bug fix or feature.
+If the investigation shows a change is needed, tell the user and switch to bug fix or feature.
 
 **Reply:** the investigation output itself. For "are we sure?" questions, give your real judgment with reasons.

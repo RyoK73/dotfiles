@@ -20,4 +20,4 @@ For a small area, read the code yourself.
 
 ## 2. Present
 
-Present the result. Light edits for clarity or context from the conversation are fine. Do not substantially rewrite it. Mark anything you did not verify in the code as an inference.
+Present the result. Light edits for clarity or conversation context are fine, but keep its substance. Mark anything you did not verify in the code as an inference.

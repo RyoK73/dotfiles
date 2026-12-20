@@ -21,9 +21,17 @@ Its owner verifies work with tests and real command output. Do not widen that sc
 
 - Put "how to do it" in a skill, "in what order" in a playbook, and "where to stop and check" in a principle.
 - Never write the same content in two places. To reuse another part, name it or point to its path.
-- Playbooks and parts are not registered as skills. They cost nothing until read. `work` reads playbooks with `Read`. Other skills and briefs read parts by path. Promote a part to its own skill only when the user wants to call it directly.
-- Agents differ only by permission. The task lives in the brief the orchestrator writes, as pstack does with worker.md plus a kickoff. Don't create one agent per task kind. Move a brief into its own file only when a second playbook reuses it.
-- Shared text lives once. The interview method is in `interview`. The test-first loop is in `tdd`. The spec layout is in `create-issue/templates/spec.md`. The diff review method is in `pr-review/parts/review-diff.md`. The PR body is in `pr-review/parts/pr-draft.md`. How another skill calls `create-issue` is in `create-issue`. Point to them. Don't copy them.
+- Playbooks and parts are not registered as skills. They cost nothing until read. `work` reads playbooks with `Read`. Other skills and briefs read parts by path.
+- Promote a part to its own skill only when the user wants to call it directly.
+- Agents differ only by permission. The task lives in the brief the orchestrator writes. Define one agent per permission level, not per task kind.
+- Move a brief into its own file only when a second playbook reuses it.
+- Shared text lives once. Point to it and do not copy it:
+  - The interview method: `interview`.
+  - The test-first loop: `tdd`.
+  - The spec layout: `create-issue/templates/spec.md`.
+  - The diff review method: `pr-review/parts/review-diff.md`.
+  - The PR body: `pr-review/parts/pr-draft.md`.
+  - How another skill calls `create-issue`: `create-issue`.
 - The rule "separate what you confirmed from what you inferred" is in CLAUDE.md. A skill keeps only its own consequence of it (for example pr-review: a guess is Low or below).
 
 ## File format
