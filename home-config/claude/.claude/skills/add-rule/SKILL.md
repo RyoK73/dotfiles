@@ -24,9 +24,11 @@ $ARGUMENTS
   - `~/.claude/rules/` is managed as symlinks to dotfiles. Do not create files there directly, because they would fall outside dotfiles.
 - Only global rules. Do not touch a project's `.claude/rules/`.
 - Do not create an index file.
-- Put language and tool files flat in `rules/`, with no subdirectories.
-  - Rules in subdirectories (under `develop/`) are loaded too. This was confirmed in a real session.
-  - Use `develop/` only for policies that do not depend on a language or tool.
+- Sort files into three directories under `rules/`. Rules in subdirectories are loaded too.
+  - `languages/`: one file per language.
+  - `tools/`: one file per framework or tool.
+  - `common/`: policies that do not depend on a language or tool.
+- Follow `rules/common/rules-authoring.md` for how to write a rules file.
 
 ## Steps
 
@@ -38,9 +40,9 @@ Identify the rule content and the target language, framework or tool. If the tar
 
 | Kind | File name | Example |
 |---|---|---|
-| Language | `lang-{language}.md` | `lang-typescript.md` |
-| Framework or tool | `tool-{name}.md` | `tool-react.md`, `tool-docker.md` |
-| Policy independent of language or tool | append to an existing file under `develop/` | `develop/naming.md` |
+| Language | `languages/{language}.md` | `languages/typescript.md` |
+| Framework or tool | `tools/{name}.md` | `tools/react.md`, `tools/docker.md` |
+| Policy independent of language or tool | append to an existing file under `common/` | `common/naming.md` |
 
 Decide `paths` from this table.
 
@@ -65,7 +67,7 @@ Decide `paths` from this table.
 
 - `Glob` `rules/**/*.md`.
 - If a file for the same target exists, `Read` it.
-- To check duplicates and conflicts, also `Read` the rules without `paths` (under `develop/`, `documentation.md`, and so on).
+- To check duplicates and conflicts, also `Read` the files under `common/`.
 
 ### Step 4: Detect duplicates and conflicts
 
@@ -84,29 +86,8 @@ Before writing, show and get approval for:
 
 ### Step 6: Write
 
-- **New file:** `Write` from the template below.
+- **New file:** `Read` the template, then `Write` from it. Use `~/.claude/templates/rule-language.md` for a language and `~/.claude/templates/rule-tool.md` for a tool. Fill in `title` and `paths`. Omit a section that has no content.
 - **Append:** `Edit` to add one line to the matching section.
-
-#### Template for a language file
-
-Fix only the headings. Omit a section that has no content.
-
-````markdown
----
-paths:
-  - "{glob}"
----
-
-# {Language}
-
-## Standard library and API choices
-
-## Types and data structures
-
-## Naming
-
-## Prohibitions
-````
 
 Write one item per line. Add the reason when needed. Example:
 
@@ -114,14 +95,12 @@ Write one item per line. Add the reason when needed. Example:
 - Use `Temporal`, not `Date`, for dates and times. (Reason: time zones become explicit.)
 ```
 
-Tool files use the same template.
-
 ### Step 7: Check it is applied
 
-- Check that `~/.claude/rules/` has a link to the file.
+- Check that `~/.claude/rules/` resolves to the file.
 
 ```bash
-ls -l ~/.claude/rules/
+ls -lR ~/.claude/rules/
 ```
 
 - If there is no link, show this stow command. Run it only after the user approves.

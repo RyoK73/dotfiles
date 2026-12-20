@@ -6,18 +6,18 @@ paths:
 
 # Guide for agents editing this skill set
 
-This is a minimal, Claude Code version of pstack. Its owner verifies work with tests and real command output. Do not widen that scope (screenshots, browser driving, formal verification) unless the owner asks.
+Its owner verifies work with tests and real command output. Do not widen that scope (screenshots, browser driving, formal verification) unless the owner asks.
 
 ## What each part is for
 
-| Part | Where | Role | Examples |
-|---|---|---|---|
-| Skill | `skills/<name>/SKILL.md` | How to do a kind of work (a building block) | tdd, prove-it-works, how |
-| Playbook | `skills/work/playbooks/<name>.md` | The order of steps for a kind of task | bug-fix, feature, investigation |
-| Principle | a few lines in CLAUDE.md | A rule of judgment that always applies | prove it works |
-| Part | `skills/<skill>/parts/<name>.md` | A piece of one skill's method that another skill also reads | pr-review/parts/review-diff.md |
-| Agent | `agents/<name>.md` | A fixed delegate defined by its permissions, not by its task | worker (can edit), inspector (read only) |
-| Brief | inside a playbook | The job, allowed paths and report format for one delegation | issue-run briefs A, B, C |
+| Part      | Where                             | Role                                                         | Examples                                 |
+| --------- | --------------------------------- | ------------------------------------------------------------ | ---------------------------------------- |
+| Skill     | `skills/<name>/SKILL.md`          | How to do a kind of work (a building block)                  | tdd, prove-it-works, how                 |
+| Playbook  | `skills/work/playbooks/<name>.md` | The order of steps for a kind of task                        | bug-fix, feature, investigation          |
+| Principle | a few lines in CLAUDE.md          | A rule of judgment that always applies                       | prove it works                           |
+| Part      | `skills/<skill>/parts/<name>.md`  | A piece of one skill's method that another skill also reads  | pr-review/parts/review-diff.md           |
+| Agent     | `agents/<name>.md`                | A fixed delegate defined by its permissions, not by its task | worker (can edit), inspector (read only) |
+| Brief     | inside a playbook                 | The job, allowed paths and report format for one delegation  | issue-run briefs A, B, C                 |
 
 - Put "how to do it" in a skill, "in what order" in a playbook, and "where to stop and check" in a principle.
 - Never write the same content in two places. To reuse another part, name it or point to its path.
