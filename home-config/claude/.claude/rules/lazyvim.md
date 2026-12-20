@@ -1,4 +1,6 @@
-# LazyVim / Neovim 作業時の制約
+---
+title: "LazyVim / Neovim 作業時の制約"
+---
 
 - `:LspInfo` は非推奨。提案しない。
 - LSP状態確認の代替:
