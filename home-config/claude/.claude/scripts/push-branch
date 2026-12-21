@@ -32,7 +32,9 @@ fi
 
 # デフォルトブランチは、ローカルの origin/HEAD ではなく、リモート自身に問い合わせて取得する。
 # ローカルの参照は書き換えられるため、信頼しない。取得できない場合は、拒否する。
-remote_default=$(timeout 10 git ls-remote --symref origin HEAD 2>/dev/null |
+# 問い合わせ先は、pushが実際に向かうURL（pushurl や insteadOf の書き換えを反映した値）にそろえる。
+push_url=$(git remote get-url --push origin 2>/dev/null || true)
+remote_default=$(timeout 10 git ls-remote --symref "$push_url" HEAD 2>/dev/null |
 	sed -n 's|^ref: refs/heads/\([^[:space:]]*\)[[:space:]]HEAD$|\1|p' || true)
 if [[ -z "$remote_default" ]]; then
 	fail "リモートのデフォルトブランチを取得できないため、pushを中止します。"
