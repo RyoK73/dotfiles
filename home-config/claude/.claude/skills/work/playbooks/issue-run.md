@@ -5,6 +5,7 @@ Implement a spec Issue and hand back a draft PR. The label `ready-for-ai` is the
 ## Before starting
 
 1. `gh issue view <N>` (with comments). Stop and say so if the label `ready-for-ai` is missing.
+   - Run `git branch --show-current`. If it is `main`, stop and tell the user to start with `/herdr-start #<N>`. The draft PR needs a branch. See `rules/common/git-workflow.md`.
 2. Read the parent report for context. The Issue states intent. The code states facts. Compare them. If they disagree in a way that changes the spec, stop, comment on the Issue, and wait.
 3. Split the spec's parts by risk. High-risk parts have test items. Low-risk parts do not.
 

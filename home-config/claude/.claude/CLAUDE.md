@@ -50,6 +50,7 @@ Check facts yourself instead of asking. Read the file, or run something safe: a 
 ## How to work
 
 - Follow `/work` when asked to change or investigate code. It picks a playbook.
+- Follow `rules/common/git-workflow.md` to decide where to work: the current branch, or a worktree.
 
 ## Principles (always apply)
 

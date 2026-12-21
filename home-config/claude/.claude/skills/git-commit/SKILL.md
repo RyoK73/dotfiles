@@ -134,4 +134,4 @@ If the user replies "Go Next" or "次", return to step 1, re-read the next stage
 
 ## Notes
 
-- Do not create a git worktree. Work in the directory you were called in.
+- Work in the directory you were called in. See `rules/common/git-workflow.md` for worktrees and branches.

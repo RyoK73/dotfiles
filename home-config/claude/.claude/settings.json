@@ -36,6 +36,7 @@
       "Bash(gh label edit*)",
       "Bash(for *)",
       "Bash(~/.claude/scripts/push-branch *)",
+      "Bash(~/.claude/scripts/safe-rm *)",
       "Edit($HOME/.claude/discussion-history)",
       "Edit(~/**/*.worktree/brief/*.md)",
       "Edit(~/**/*.worktree/grill-me/*.md)",
@@ -125,6 +126,11 @@
           {
             "type": "command",
             "command": "~/.claude/hooks/deny-raw-git-push.sh",
+            "timeout": 5
+          },
+          {
+            "type": "command",
+            "command": "~/.claude/hooks/deny-worktree-branch.sh",
             "timeout": 5
           }
         ]
