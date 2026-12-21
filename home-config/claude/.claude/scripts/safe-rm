@@ -1,0 +1,86 @@
+#!/bin/bash
+# safe-rm — 安全な場所にあるファイルやディレクトリだけを、再帰的かつ強制で削除する。
+#
+# 使い方: safe-rm <path>...
+#
+# エージェントが確認なしで削除できる唯一の経路にする。
+# 安全かどうかをコマンド文字列から推測せず、このスクリプトがパスを解決してから判定する。
+# - 削除できるのは、/tmp の配下と、現在のgitリポジトリの配下だけにする。
+#   未commitのファイルや .gitignore の対象も削除できる。
+# - .git（ディレクトリ、worktree のファイル、その中身）は拒否する。
+# - /tmp 自体、リポジトリのルート自体、. や .. は拒否する。
+# - リポジトリが $HOME や / に当たる場合は、リポジトリとして扱わない。
+# - シンボリックリンクは、リンクだけを削除する（リンク先は消さない）。
+# - 1つでも拒否した引数があれば、何も削除しない。
+# 拒否された削除は、ユーザーが rm -rf で手動、または確認付きで実行する。
+set -euo pipefail
+
+fail() {
+	echo "safe-rm: $1" >&2
+	exit "${2:-1}"
+}
+
+if [[ $# -lt 1 ]]; then
+	fail "使い方: safe-rm <path>..." 2
+fi
+
+# リポジトリのルートを解決する。リポジトリの外、または $HOME や / に当たる場合は、空にする。
+repo_root=""
+if toplevel=$(git rev-parse --show-toplevel 2>/dev/null); then
+	toplevel=$(realpath -e -- "$toplevel")
+	if [[ "$toplevel" != "/" && "$toplevel" != "$(realpath -e -- "$HOME")" ]]; then
+		repo_root="$toplevel"
+	fi
+fi
+
+allowed_roots=("/tmp")
+if [[ -n "$repo_root" ]]; then
+	allowed_roots+=("$repo_root")
+fi
+
+targets=()
+for arg in "$@"; do
+	if [[ -z "$arg" || "$arg" == -* ]]; then
+		fail "オプションや空の引数は使えません: '$arg'" 2
+	fi
+
+	# 末尾のスラッシュを除く。ただし、スラッシュだけの引数は、そのまま残して拒否に回す。
+	trimmed="$arg"
+	while [[ "$trimmed" == */ && "$trimmed" != "/" ]]; do
+		trimmed="${trimmed%/}"
+	done
+
+	name=$(basename -- "$trimmed")
+	if [[ "$name" == "." || "$name" == ".." || "$name" == "/" ]]; then
+		fail "対象にできないパスです: $arg"
+	fi
+
+	# 親ディレクトリだけを解決する。対象自体がシンボリックリンクなら、リンクのまま扱う。
+	parent=$(realpath -e -- "$(dirname -- "$trimmed")" 2>/dev/null) ||
+		fail "親ディレクトリが存在しません: $arg"
+	if [[ "$parent" == "/" ]]; then
+		resolved="/$name"
+	else
+		resolved="$parent/$name"
+	fi
+
+	# パスの要素に .git を含むものは、拒否する。
+	if [[ "/$resolved/" == */.git/* ]]; then
+		fail ".git は削除できません: $arg"
+	fi
+
+	inside=false
+	for root in "${allowed_roots[@]}"; do
+		if [[ "$resolved" == "$root"/* ]]; then
+			inside=true
+			break
+		fi
+	done
+	if [[ "$inside" != true ]]; then
+		fail "削除できる場所は、/tmp とgitリポジトリの配下だけです: $arg ($resolved)"
+	fi
+
+	targets+=("$resolved")
+done
+
+exec rm -rf -- "${targets[@]}"

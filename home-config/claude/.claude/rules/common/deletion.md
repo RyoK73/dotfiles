@@ -1,0 +1,4 @@
+- When you delete a file or a directory, run `~/.claude/scripts/safe-rm <path>...` instead of `rm -rf`. It runs without a confirmation prompt.
+- `safe-rm` deletes only paths under `/tmp` and under the current git repository. It rejects `.git`, the repository root, and any path outside those two places.
+- When `safe-rm` rejects a path, run `rm -rf` for that path so that the user can approve it. Do not work around the rejection with another tool or script.
+- Pass paths as separate arguments and do not chain `safe-rm` with other commands. (Reason: a chained command may not match the allow rule.)
