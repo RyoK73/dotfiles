@@ -1,7 +1,7 @@
 ---
 name: git-commit
-description: Use to commit. Draft an English commit message from the staged changes, following the `~/.gitmessage` template (Why and What kept separate), and commit after approval. If nothing is staged, pick the target from the conversation, or ask, then stage it. For changes with several purposes or types, propose splitting into several commits. Pass `wip` for a work-in-progress commit. Pushing is out of scope.
-argument-hint: [wip]
+description: Use to commit. Draft an English commit message from the staged changes, following the `~/.gitmessage` template (Why and What kept separate), and commit after approval. If nothing is staged, pick the target from the conversation, or ask, then stage it. For changes with several purposes or types, propose splitting into several commits. Pass `wip` for a work-in-progress commit. Pass any other text to give the reason for the change, which is used as Why. Pushing is out of scope.
+argument-hint: [wip | why]
 ---
 
 # git-commit
@@ -75,10 +75,17 @@ Do not force a split. Ask the user. Do not use `git add -p`.
 
 `Read` `~/.gitmessage` and follow its format.
 
-If the argument is `wip`, treat it as a work-in-progress commit.
+If the whole argument is `wip`, treat it as a work-in-progress commit.
 
 - Set the type to `wip`.
 - In the body, list the tasks in progress as bullets (follow the type definitions in `~/.gitmessage`).
+
+If the argument is any other text, treat it as the Why the user stated.
+
+- Use it for `Why:` as the user wrote it, in English. Do not replace it with your own guess.
+- If it conflicts with the diff, say so in the draft.
+
+If there is no argument, infer the Why from the diff and the conversation.
 
 ### 4. Show the draft and get approval
 

@@ -6,7 +6,6 @@
 alias ccr="claude -r"
 alias ccc="claude -c"
 alias cce="claude /check-document-en --name '英語チェック'"
-alias ccg="claude /git-commit --name 'Git Commit by Claude Code'"
 alias cchd="claude /herdr-start"
 
 # ===
@@ -32,6 +31,12 @@ function cct() {
 		return 1
 	fi
 	claude /grill --name "think-${1}"
+}
+
+# git-commitスキル付きでclaude codeを呼び出す。引数があれば、コミットのWhyとして渡す。
+# 例：ccg "401が出るのはトークン期限切れのため"
+function ccg() {
+	claude "/git-commit $*" --name 'Git Commit by Claude Code'
 }
 
 # claude skill 一覧の呼び出し関数
