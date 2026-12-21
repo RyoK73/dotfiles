@@ -13,7 +13,26 @@ Use Claude Code's built-in tools for every file operation.
 
 ## Plan mode
 
-Enter plan mode before you edit any file, even one, when you work with the user interactively. This includes follow-up edits after an approved plan.
+Enter plan mode before a large change. Edit directly for a small, explicit change.
+
+A change is large when any of these holds:
+
+- It touches several files.
+- It needs a design decision or a choice between approaches.
+- The request has several readings, or the finish line is unclear.
+- It is hard to undo.
+
+A change is small when the user named the target and the content, and only one reading is possible. Examples: a typo, a rename, a one-line fix, a value change. A follow-up edit after an approved plan is small when it stays inside the plan.
+
+Edit only when the user gave an instruction to edit. Do not edit when the user:
+
+- asks a question, such as "Is it ...?" or "Why ...?" (「〜なの？」「なんで〜？」).
+- shares a thought or an idea, such as "I wonder if ..." or "Maybe ..." (「〜かな」「〜かも」「〜してみたい」).
+- asks for your opinion or an investigation (「どう思う？」「調べて」).
+
+In those cases, answer or investigate, then stop. Offer the edit in one line and wait for a go-ahead. If you cannot tell whether a message is an instruction, ask.
+
+The user usually writes in Japanese. These Japanese phrases count as instructions to edit: 「〜して」「〜に直して」「〜に変えて」.
 
 Agent-to-agent work skips plan mode. This covers delegating to a subagent, running as a subagent, and running a spec Issue labeled `ready-for-ai`. The brief and the spec replace the plan, because a subagent cannot ask the user to approve one.
 
