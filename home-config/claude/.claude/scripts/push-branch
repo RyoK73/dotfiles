@@ -7,7 +7,8 @@
 # 安全かどうかをコマンド文字列から推測せず、このスクリプトが固定の形のgitコマンドを組み立てる。
 # - 宛先は origin の同名ブランチに固定する（完全修飾のrefspecで、別名や設定による宛先の変更を防ぐ）。
 # - 強制pushにはならない（履歴が分岐していれば git が拒否する）。
-# - デフォルトブランチ（main、master、origin/HEAD が指すブランチ）は拒否する。
+# - デフォルトブランチ（main、master、リモートの HEAD が指すブランチ）は拒否する。
+#   リモートに問い合わせて取得できない場合も、拒否する。
 #   デフォルトブランチや強制pushは、ユーザーが手動で実行する。
 set -euo pipefail
 
@@ -29,9 +30,18 @@ if ! git check-ref-format "refs/heads/$branch"; then
 	fail "ブランチ名として正しくありません: $branch"
 fi
 
-remote_head=$(git symbolic-ref --short -q refs/remotes/origin/HEAD 2>/dev/null || true)
-remote_head="${remote_head#origin/}"
-if [[ "$branch" == "main" || "$branch" == "master" || (-n "$remote_head" && "$branch" == "$remote_head") ]]; then
+# デフォルトブランチは、ローカルの origin/HEAD ではなく、リモート自身に問い合わせて取得する。
+# ローカルの参照は書き換えられるため、信頼しない。取得できない場合は、拒否する。
+remote_default=$(timeout 10 git ls-remote --symref origin HEAD 2>/dev/null |
+	sed -n 's|^ref: refs/heads/\([^[:space:]]*\)[[:space:]]HEAD$|\1|p' || true)
+if [[ -z "$remote_default" ]]; then
+	fail "リモートのデフォルトブランチを取得できないため、pushを中止します。"
+fi
+
+# ローカルの origin/HEAD は、補助として使う。
+local_head=$(git symbolic-ref --short -q refs/remotes/origin/HEAD 2>/dev/null || true)
+local_head="${local_head#origin/}"
+if [[ "$branch" == "main" || "$branch" == "master" || "$branch" == "$remote_default" || (-n "$local_head" && "$branch" == "$local_head") ]]; then
 	fail "デフォルトブランチ ($branch) へのpushは、ユーザーが手動で実行してください。"
 fi
 
