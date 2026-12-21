@@ -17,6 +17,7 @@ repo="$work/repo"
 outside="$work/outside"
 mkdir -p "$repo" "$outside"
 git -C "$repo" init -q
+git -C "$repo" remote add origin https://example.invalid/safe-rm-test.git
 
 pass=0
 failed=0
@@ -113,6 +114,24 @@ expect_rejected_and_kept "拒否対象を含む複数の引数を渡すと、許
 touch "$tmp_area/b.txt"
 expect_deleted "リポジトリの外から実行しても、一時ディレクトリ配下のファイルは削除される" "$outside" "$tmp_area/b.txt"
 expect_rejected_and_kept "リポジトリの外から実行すると、リポジトリ内のファイルは拒否されて残る" "$outside" "$repo/ok.txt" "$repo/ok.txt"
+
+# origin のないリポジトリは、リポジトリとして扱われない。
+noremote="$work/noremote"
+mkdir -p "$noremote"
+git -C "$noremote" init -q
+touch "$noremote/a.txt"
+expect_rejected_and_kept "origin のない git init 直後の場所では、中のファイルを渡すと拒否されて対象が残る" "$noremote" "$noremote/a.txt" "a.txt"
+touch "$tmp_area/c.txt"
+expect_deleted "origin のない場所から実行しても、一時ディレクトリ配下のファイルは削除される" "$noremote" "$tmp_area/c.txt"
+
+# $HOME を含む場所がルートのリポジトリは、リポジトリとして扱われない。
+fakehome="$work/fakehome"
+mkdir -p "$fakehome/proj"
+git -C "$work" init -q
+git -C "$work" remote add origin https://example.invalid/safe-rm-parent.git
+touch "$fakehome/proj/b.txt"
+(cd "$fakehome/proj" && HOME="$fakehome" "$safe_rm" b.txt) >/dev/null 2>&1
+report "\$HOME がルートの配下にあるリポジトリでは、中のファイルを渡すと拒否されて対象が残る" "$([[ $? -ne 0 && -e "$fakehome/proj/b.txt" ]] && echo true || echo false)"
 
 # 使い方の誤りは、失敗する。
 run_in "$repo"

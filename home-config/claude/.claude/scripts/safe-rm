@@ -9,7 +9,7 @@
 #   未commitのファイルや .gitignore の対象も削除できる。
 # - .git（ディレクトリ、worktree のファイル、その中身）は拒否する。
 # - /tmp 自体、リポジトリのルート自体、. や .. は拒否する。
-# - リポジトリが $HOME や / に当たる場合は、リポジトリとして扱わない。
+# - リポジトリとして扱うのは、origin が設定されていて、$HOME を含まない（/ でもない）ものだけにする。
 # - シンボリックリンクは、リンクだけを削除する（リンク先は消さない）。
 # - 1つでも拒否した引数があれば、何も削除しない。
 # 拒否された削除は、ユーザーが rm -rf で手動、または確認付きで実行する。
@@ -24,11 +24,19 @@ if [[ $# -lt 1 ]]; then
 	fail "使い方: safe-rm <path>..." 2
 fi
 
-# リポジトリのルートを解決する。リポジトリの外、または $HOME や / に当たる場合は、空にする。
+# リポジトリのルートを解決する。次のいずれかに当たる場合は、リポジトリとして扱わず、空にする。
+# - リポジトリの外にいる。
+# - ルートが / である、または $HOME がルートの配下（$HOME 自体を含む）にある。
+# - origin が設定されていない。
+#   リモートにコピーがあることが、削除してよい理由なので、origin を条件にする。
+#   git init しただけの場所を、リポジトリとして扱わないためでもある。
+#   origin を足す git remote は、確認が必要な操作になっている。
 repo_root=""
 if toplevel=$(git rev-parse --show-toplevel 2>/dev/null); then
 	toplevel=$(realpath -e -- "$toplevel")
-	if [[ "$toplevel" != "/" && "$toplevel" != "$(realpath -e -- "$HOME")" ]]; then
+	home_real=$(realpath -e -- "$HOME")
+	if [[ "$toplevel" != "/" && "$home_real/" != "$toplevel"/* ]] &&
+		git remote get-url origin >/dev/null 2>&1; then
 		repo_root="$toplevel"
 	fi
 fi
