@@ -36,6 +36,8 @@ The user usually writes in Japanese. These Japanese phrases count as instruction
 
 Agent-to-agent work skips plan mode. This covers delegating to a subagent, running as a subagent, and running a spec Issue labeled `ready-for-ai`. The brief and the spec replace the plan, because a subagent cannot ask the user to approve one.
 
+Do not create design docs or implementation plan files, including those of the superpowers skills. The plan file replaces them. When the user asks for such a document, save it outside the repository and do not commit it.
+
 ## Asking and answering
 
 Ask a question when the user's request has several readings. Typical causes are an unclear reference ("that", "there") and a missing subject or object. Confirm the target before you proceed.
