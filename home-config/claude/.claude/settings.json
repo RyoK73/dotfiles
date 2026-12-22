@@ -188,6 +188,7 @@
     "mode": "hold"
   },
   "theme": "dark-ansi",
+  "editorMode": "normal",
   "autoCompactEnabled": true,
   "agentPushNotifEnabled": true,
   "voiceEnabled": true,
