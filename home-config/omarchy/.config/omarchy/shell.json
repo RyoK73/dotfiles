@@ -16,13 +16,12 @@
         },
         {
           "id": "tornikegomareli.spaces",
-          "previewStyle": "windows",
-          "previewActive": true
+          "previewActive": true,
+          "previewStyle": "windows"
         }
       ],
       "centerEnd": [
         {
-          "id": "omarchy.elsewhen",
           "cities": [
             {
               "name": "Tokyo",
@@ -44,7 +43,8 @@
               "name": "Dubai",
               "zone": "Asia/Dubai"
             }
-          ]
+          ],
+          "id": "omarchy.elsewhen"
         },
         {
           "id": "omarchy.weather"
@@ -58,10 +58,13 @@
           "id": "omarchy.menu"
         },
         {
-          "id": "omarchy.workspaces"
+          "id": "taruroma.musicbar"
         }
       ],
       "right": [
+        {
+          "id": "omarchy.workspaces"
+        },
         {
           "id": "omarchy.tray"
         },
@@ -97,6 +100,12 @@
     },
     "position": "top"
   },
+  "cloneSourceRestores": [
+    "io.github.braudel-s.lock-clock"
+  ],
+  "disabledPlugins": [
+    "omarchy.lock"
+  ],
   "dock": {
     "background": "auto",
     "pinned": [
@@ -118,13 +127,10 @@
   "plugins": [
     {
       "id": "io.github.braudel-s.lock-clock"
+    },
+    {
+      "id": "taruroma.musicbar"
     }
   ],
-  "version": 1,
-  "disabledPlugins": [
-    "omarchy.lock"
-  ],
-  "cloneSourceRestores": [
-    "io.github.braudel-s.lock-clock"
-  ]
+  "version": 1
 }
