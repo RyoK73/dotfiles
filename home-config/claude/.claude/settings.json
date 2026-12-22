@@ -191,5 +191,10 @@
   "autoCompactEnabled": true,
   "agentPushNotifEnabled": true,
   "voiceEnabled": true,
-  "editorMode": "vim"
+  "editorMode": "vim",
+  "statusLine": {
+    "type": "command",
+    "command": "~/.claude/scripts/statusline.sh",
+    "hideVimModeIndicator": true
+  }
 }
