@@ -1,14 +1,29 @@
 ---
 name: git-commit
-description: Use to commit. Draft an English commit message from the staged changes, following the `~/.gitmessage` template (Why and What kept separate), and commit after approval. If nothing is staged, pick the target from the conversation, or ask, then stage it. For changes with several purposes or types, propose splitting into several commits. Pass `wip` for a work-in-progress commit. Pass any other text to give the reason for the change, which is used as Why. Pushing is out of scope.
-argument-hint: [wip | why]
+description: Use to commit. Draft an English commit message from the staged changes, following the `~/.gitmessage` template (Why and What kept separate), and commit after approval. If nothing is staged, pick the target from the conversation, or ask, then stage it. For changes with several purposes or types, propose splitting into several commits. Pass `wip` for a work-in-progress commit. Pass any other text as additional context, such as the reason for the change, what to include in the message, or how to split the commits. Pushing is out of scope.
+argument-hint: [wip | context]
 ---
 
 # git-commit
 
 Read the staged changes, draft a commit message that follows `~/.gitmessage`, and commit after the user approves. Never push.
 
-Staging: if something is staged, keep the user's staging as is. Do not run `git add` or `git reset`. Only when nothing is staged does this skill choose the target and stage it (step 1).
+Staging: if something is staged, keep the user's staging as is. Do not run `git add` or `git reset`. The one exception is a split the argument asks for (step 2). Only when nothing is staged does this skill choose the target and stage it (step 1).
+
+## Argument
+
+If the whole argument is `wip`, this is a work-in-progress commit (step 3).
+
+Any other argument is additional context from the user. It can hold the reason for the change, what the message must include, how to split the commits, or a mix of these. Apply each part where it belongs:
+
+| Part of the context  | Where it applies                                          |
+| -------------------- | --------------------------------------------------------- |
+| Which changes        | The target, when nothing is staged (step 1)               |
+| How to split         | Step 2. It wins over the split criteria there             |
+| Reason               | `Why:` (step 3)                                           |
+| Content to include   | `What:` or `Why:`, wherever `~/.gitmessage` puts it       |
+
+Keep the user's meaning and write it in English. Do not replace it with your own guess. If it conflicts with the diff, say so in the draft.
 
 ## Steps
 
@@ -27,8 +42,8 @@ git diff --cached
 
 Run `git status --short` and decide the target in this order.
 
-1. **The conversation tells you:** use the changes made in the conversation (files created or edited).
-2. **No conversation context, or the target is unclear:** show the list of changes, ask which to commit, and wait for the answer.
+1. **The argument or the conversation tells you:** use what the argument names, otherwise the changes made in the conversation (files created or edited).
+2. **Neither tells you, or the target is unclear:** show the list of changes, ask which to commit, and wait for the answer.
 
 Once decided, stage by path.
 
@@ -46,7 +61,8 @@ git add -- <path>...
 
 Check whether the staged changes mix unrelated content. If they do, add a line to the step 3 draft: "無関係な変更が混ざっているようです". The user decides whether to split.
 
-- Leave the changes the user staged as they are. To split them, the user restages and calls this skill again.
+- Leave the changes the user staged as they are. To split them, the user restages and calls this skill again, or says how to split in the argument.
+- When the argument says how to split, follow it, and restage within the staged files after approval (step 5). First run `git diff --name-only`. If a staged file also has unstaged changes, restaging by path would commit them, so ask the user before drafting.
 - Unstage a file this skill staged with `git restore --staged -- <path>` when the user asks.
 
 **Criteria for one commit or several, across several files**
@@ -68,24 +84,20 @@ Even when the purpose is connected, decide with these criteria. When they confli
 Do not force a split. Ask the user. Do not use `git add -p`.
 
 **When to propose a split:**
-- The user prepared the staged changes: do not split. Only add a line to the step 3 draft: "分割したほうがよさそうです".
+- The argument says how to split: build the split proposal as it says.
+- The user prepared the staged changes and gave no split instruction: do not split. Only add a line to the step 3 draft: "分割したほうがよさそうです".
 - Nothing was staged and this skill stages the target: build a split proposal with the criteria above.
 
 ### 3. Draft the message
 
 `Read` `~/.gitmessage` and follow its format.
 
-If the whole argument is `wip`, treat it as a work-in-progress commit.
+For a `wip` commit:
 
 - Set the type to `wip`.
 - In the body, list the tasks in progress as bullets (follow the type definitions in `~/.gitmessage`).
 
-If the argument is any other text, treat it as the Why the user stated.
-
-- Use it for `Why:` as the user wrote it, in English. Do not replace it with your own guess.
-- If it conflicts with the diff, say so in the draft.
-
-If there is no argument, infer the Why from the diff and the conversation.
+Otherwise, use the reason and the content from the argument. If the argument gives no reason, infer the Why from the diff and the conversation.
 
 ### 4. Show the draft and get approval
 
@@ -93,7 +105,7 @@ Show the draft and wait for the user's free-text reply.
 
 - Approval ("OK", "ok", "はい", "LGTM", "お願いします", and so on): go to step 5. If the reply is not clearly approval, do not commit. Ask again.
 - Anything else is a correction. Apply it, show the draft again, and repeat until approved.
-- Instructions about the staging target ("drop this file") are corrections too. Adjust staging only for files this skill staged, then show the draft again.
+- Instructions about the staging target ("drop this file") are corrections too. Adjust staging only for files this skill staged (or files under a split the argument asked for), then show the draft again.
 
 **When splitting:**
 
@@ -113,7 +125,7 @@ After committing, report the result of `git log -1 --stat`.
 
 **When splitting:**
 
-In the approved order, repeat for each commit. Change staging only for files this skill staged.
+In the approved order, repeat for each commit. Change staging only for files this skill staged, or for files under a split the argument asked for.
 
 1. Empty the stage with `git reset -q`, then stage only that commit's files with `git add -- <path>...`.
 2. Commit with the heredoc above.
