@@ -107,5 +107,5 @@ end
 -- キーバインドの一覧を表示します。
 o.rebind("SUPER + ALT + K", "Keybindings", "omarchy-menu-keybindings")
 
--- システムをサスペンドします。
-o.bind("SUPER + F12", "Suspend", "systemctl suspend")
+-- 画面をロックします。
+o.bind("SUPER + F12", "Lock system", "omarchy-system-lock")
