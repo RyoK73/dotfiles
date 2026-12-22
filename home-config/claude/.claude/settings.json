@@ -2,6 +2,10 @@
   "env": {
     "DISABLE_AUTOUPDATER": "0"
   },
+  "attribution": {
+    "commit": "",
+    "pr": ""
+  },
   "permissions": {
     "allow": [
       "Read(~/dev/**/*)",
@@ -45,6 +49,16 @@
       "WebSearch",
       "WebFetch(domain:github.com)"
     ],
+    "deny": [
+      "Bash(gh issue delete*)",
+      "Bash(gh pr merge*)",
+      "Bash(gh repo delete*)",
+      "Bash(gh secret *)",
+      "Bash(gh release create*)",
+      "Read(**/.env*)",
+      "Edit(**/.env*)",
+      "Bash(sudo *)"
+    ],
     "ask": [
       "Bash(python3*)",
       "Bash(sed -i*)",
@@ -63,16 +77,6 @@
       "Edit(~/.config/git/**)",
       "Bash(*git pr create *)",
       "Bash(cat*)"
-    ],
-    "deny": [
-      "Bash(gh issue delete*)",
-      "Bash(gh pr merge*)",
-      "Bash(gh repo delete*)",
-      "Bash(gh secret *)",
-      "Bash(gh release create*)",
-      "Read(**/.env*)",
-      "Edit(**/.env*)",
-      "Bash(sudo *)"
     ],
     "defaultMode": "auto"
   },
@@ -162,9 +166,14 @@
     "autoAllowBashIfSandboxed": false,
     "allowUnsandboxedCommands": false,
     "filesystem": {
-      "denyRead": ["**/.env", "**/.env.*"]
+      "denyRead": [
+        "**/.env",
+        "**/.env.*"
+      ]
     },
-    "excludedCommands": ["git *,gh *"]
+    "excludedCommands": [
+      "git *,gh *"
+    ]
   },
   "effortLevel": "medium",
   "modelSettings": {
@@ -182,9 +191,5 @@
   "autoCompactEnabled": true,
   "agentPushNotifEnabled": true,
   "voiceEnabled": true,
-  "attribution": {
-    "commit": "",
-    "pr": ""
-  }
   "editorMode": "vim"
 }
