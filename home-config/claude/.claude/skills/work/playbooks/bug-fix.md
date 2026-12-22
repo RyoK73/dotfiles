@@ -12,7 +12,8 @@ A change that "might help" is a hypothesis, not a fix, so it does not ship. When
    - For regression history, use `why`.
 3. **Write the failing test first.** Follow `tdd`. If a test would be expensive or brittle, say so and use a real reproduction command instead.
 4. **Make the smallest fix.** Change only what the evidence justifies. Cleanups go in a separate commit.
-5. **Verify the same way you reproduced.** The original repro now passes and the existing tests pass. Follow `prove-it-works`.
-6. Keep the failing test and the fix as separate commits (commit only when the user asks).
+5. **Clean the comments.** Follow `no-comments`.
+6. **Verify the same way you reproduced.** The original repro now passes and the existing tests pass. Follow `prove-it-works`.
+7. Keep the failing test and the fix as separate commits (commit only when the user asks).
 
 **Reply:** what was broken, root cause, fix, how you verified. Paste the failing and the passing output verbatim.

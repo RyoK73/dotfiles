@@ -24,6 +24,8 @@ For a small `risk:low` spec you may do the work yourself without delegates.
 
 ## Review loop
 
+Before the first review, follow `no-comments`, then commit with `git-commit`. List its open decisions under Proposed Issues.
+
 5. Spawn an `inspector` as the **reviewer** (brief C below).
    - Fix the items it marks "fix on branch": spawn the implementer again with those items.
    - Review again with a fresh inspector. Repeat until none remain.
