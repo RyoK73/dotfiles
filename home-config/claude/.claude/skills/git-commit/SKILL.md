@@ -8,7 +8,7 @@ argument-hint: [wip | context]
 
 Read the staged changes, draft a commit message that follows `~/.gitmessage`, and commit after the user approves. Never push.
 
-Staging: if something is staged, keep the user's staging as is. Do not run `git add` or `git reset`. The one exception is a split the argument asks for (step 2). Only when nothing is staged does this skill choose the target and stage it (step 1).
+Staging: if something is staged, keep the user's staging as is. Do not run `git add`, `git reset` or `git apply --cached`. The one exception is a split the argument asks for (step 2). Only when nothing is staged does this skill choose the target and stage it (step 1).
 
 ## Argument
 
@@ -53,7 +53,7 @@ git add -- <path>...
 
 - Do not use `git add -A`, `git add .` or `git add -u`. They pull in files outside the target.
 - Do not include changes unrelated to the conversation (earlier uncommitted changes, for example).
-- If one file mixes target and unrelated changes, ask the user whether to include the file. Do not use `git add -p`, because it is interactive.
+- If one file mixes target and unrelated changes, ask the user whether to include the whole file or split it by hunk (step 5).
 - Show the list of staged files together with the draft from step 3.
 - If there are no changes at all, say "コミットする変更がありません" and stop.
 
@@ -81,7 +81,7 @@ Even when the purpose is connected, decide with these criteria. When they confli
    If you can write two Whys, split. Do not combine different types (`feat` / `docs` / `chore`). One Why and one type: combine.
 
 **One file with several purposes:**
-Do not force a split. Ask the user. Do not use `git add -p`.
+Do not force a split. Ask the user. If they approve, split the file by hunk (step 5). Every other file is staged by path.
 
 **When to propose a split:**
 - The argument says how to split: build the split proposal as it says.
@@ -109,7 +109,7 @@ Show the draft and wait for the user's free-text reply.
 
 **When splitting:**
 
-Show, in execution order, each commit's file list and message draft as one list. Get one approval for the whole list. If the user corrects it, show the list again.
+Show, in execution order, each commit's file list and message draft as one list. For a file split by hunk, show which hunks go into each commit. Get one approval for the whole list. If the user corrects it, show the list again.
 
 ### 5. Commit
 
@@ -127,8 +127,18 @@ After committing, report the result of `git log -1 --stat`.
 
 In the approved order, repeat for each commit. Change staging only for files this skill staged, or for files under a split the argument asked for.
 
-1. Empty the stage with `git reset -q`, then stage only that commit's files with `git add -- <path>...`.
+1. Empty the stage with `git reset -q`, then stage only that commit's files with `git add -- <path>...`. Stage a file split by hunk with its patch instead.
 2. Commit with the heredoc above.
+
+**When a file is split by hunk:**
+
+Do not use `git add -p`. Stage each part with a patch.
+
+1. Before the first `git reset`, save the staged changes: `git diff --cached --binary > <temp dir>/staged.patch`.
+2. For each commit, `Write` a patch to the temp dir with the file header and only that commit's hunks. Take them from `staged.patch`, or from `git diff -- <path>` if the file is not staged.
+3. Run `git apply --cached --recount --check <patch>`, then the same command without `--check`.
+4. Compare `git diff --cached` with the approved hunks before committing.
+5. If a patch fails or the diff does not match, stop and report. If the user staged the changes, offer to restore them with `git reset -q` and `git apply --cached <temp dir>/staged.patch`.
 
 When all are done, report once with `git log -N --stat` (N is the number of commits), instead of per commit.
 By default, do not check out each commit alone and run tests. State "各コミット単独の検証は未実施" in the report.
@@ -137,7 +147,7 @@ By default, do not check out each commit alone and run tests. State "各コミ�
 
 If a pre-commit hook or similar fails, report the error. If the cause can be fixed automatically, such as formatting, propose the fix and get the user's approval.
 
-- Restage after the fix. The user restages the changes the user staged. This skill restages its own changes with `git add -- <path>`.
+- Restage after the fix. The user restages the changes the user staged. This skill restages its own changes with `git add -- <path>`, or with a rebuilt patch for a file split by hunk.
 - Never use `--no-verify`.
 
 ### 7. Next flow
