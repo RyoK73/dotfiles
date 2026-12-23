@@ -141,6 +141,11 @@
       }
     ]
   },
+  "statusLine": {
+    "type": "command",
+    "command": "~/.claude/scripts/statusline.sh",
+    "hideVimModeIndicator": true
+  },
   "enabledPlugins": {
     "commit-commands@claude-plugins-official": true,
     "frontend-design@claude-plugins-official": true,
@@ -191,11 +196,5 @@
   "editorMode": "normal",
   "autoCompactEnabled": true,
   "agentPushNotifEnabled": true,
-  "voiceEnabled": true,
-  "editorMode": "vim",
-  "statusLine": {
-    "type": "command",
-    "command": "~/.claude/scripts/statusline.sh",
-    "hideVimModeIndicator": true
-  }
+  "voiceEnabled": true
 }
