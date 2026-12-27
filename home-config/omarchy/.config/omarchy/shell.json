@@ -57,9 +57,9 @@
         {
           "id": "omarchy.menu"
         },
-        {
-          "id": "taruroma.musicbar"
-        }
+        { "id": "taruroma.island-cap", "edge": "start" },
+        { "id": "taruroma.musicbar" },
+        { "id": "taruroma.island-cap", "edge": "end" }
       ],
       "right": [
         {

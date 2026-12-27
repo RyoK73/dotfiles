@@ -1,5 +1,7 @@
 [bar]
-size-horizontal = 36
+size-horizontal = 56
+icon-size = 22
+icon-canvas = 26
 
 [font]
 body = 24
