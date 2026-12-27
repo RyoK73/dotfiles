@@ -51,19 +51,6 @@
         },
         {
           "id": "omarchy.system-update"
-        }
-      ],
-      "left": [
-        {
-          "id": "omarchy.menu"
-        },
-        { "id": "taruroma.island-cap", "edge": "start" },
-        { "id": "taruroma.musicbar" },
-        { "id": "taruroma.island-cap", "edge": "end" }
-      ],
-      "right": [
-        {
-          "id": "omarchy.workspaces"
         },
         {
           "id": "omarchy.tray"
@@ -73,9 +60,6 @@
         },
         {
           "id": "omarchy.keyboard-layout"
-        },
-        {
-          "id": "omarchy.agents"
         },
         {
           "id": "omarchy.bluetooth"
@@ -94,6 +78,19 @@
         },
         {
           "id": "omarchy.power"
+        }
+      ],
+      "left": [
+        {
+          "id": "omarchy.menu"
+        },
+        { "id": "taruroma.island-cap", "edge": "start" },
+        { "id": "taruroma.musicbar" },
+        { "id": "taruroma.island-cap", "edge": "end" }
+      ],
+      "right": [
+        {
+          "id": "omarchy.agents"
         }
       ],
       "tray": []
