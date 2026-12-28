@@ -33,7 +33,9 @@ brief_path="$brief_dir/$branch.md"
 mv "$brief_src" "$brief_path"
 
 start_prompt="/work #$issue_number $brief_path を読んで、briefの差分を踏まえて実行してください"
-printf -v quoted_prompt '%q' "$start_prompt"
+# The pane's zsh enables extendedglob, so printf %q would leave "#" unsafe.
+escaped_quote="'\\''"
+quoted_prompt="'${start_prompt//\'/$escaped_quote}'"
 herdr pane run "$pane_id" "claude $quoted_prompt" >/dev/null
 
 echo "brief:     $brief_path"
