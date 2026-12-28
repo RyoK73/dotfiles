@@ -1,27 +1,29 @@
 ---
 name: git-commit
-description: Use to commit. Draft an English commit message from the staged changes, following the `~/.gitmessage` template (Why and What kept separate), and commit after approval. If nothing is staged, pick the target from the conversation, or ask, then stage it. For changes with several purposes or types, propose splitting into several commits. Pass `wip` for a work-in-progress commit. Pass any other text as additional context, such as the reason for the change, what to include in the message, or how to split the commits. Pushing is out of scope.
-argument-hint: [wip | context]
+description: Use to commit. Draft an English commit message from the staged changes, following the `~/.gitmessage` template (Why and What kept separate), and commit after approval. If nothing is staged, pick the target from the conversation, or ask, then stage it. For changes with several purposes or types, propose splitting into several commits. Pass `wip` for a work-in-progress commit. Pass any other text as additional context, such as the reason for the change, what to include in the message, or how to split the commits. Pass `auto` as the first word to commit without approval, only from the work playbook issue-run. Pushing is out of scope.
+argument-hint: [auto] [wip | context]
 ---
 
 # git-commit
 
-Read the staged changes, draft a commit message that follows `~/.gitmessage`, and commit after the user approves. Never push.
+Read the staged changes, draft a commit message that follows `~/.gitmessage`, and commit after the user approves (`auto` skips the approval). Never push.
 
 Staging: if something is staged, keep the user's staging as is. Do not run `git add`, `git reset` or `git apply --cached`. The one exception is a split the argument asks for (step 2). Only when nothing is staged does this skill choose the target and stage it (step 1).
 
 ## Argument
 
+If the first word is `auto`, remove it, apply the rules below to the rest, and follow [Auto mode](#auto-mode).
+
 If the whole argument is `wip`, this is a work-in-progress commit (step 3).
 
 Any other argument is additional context from the user. It can hold the reason for the change, what the message must include, how to split the commits, or a mix of these. Apply each part where it belongs:
 
-| Part of the context  | Where it applies                                          |
-| -------------------- | --------------------------------------------------------- |
-| Which changes        | The target, when nothing is staged (step 1)               |
-| How to split         | Step 2. It wins over the split criteria there             |
-| Reason               | `Why:` (step 3)                                           |
-| Content to include   | `What:` or `Why:`, wherever `~/.gitmessage` puts it       |
+| Part of the context | Where it applies                                    |
+| ------------------- | --------------------------------------------------- |
+| Which changes       | The target, when nothing is staged (step 1)         |
+| How to split        | Step 2. It wins over the split criteria there       |
+| Reason              | `Why:` (step 3)                                     |
+| Content to include  | `What:` or `Why:`, wherever `~/.gitmessage` puts it |
 
 Keep the user's meaning and write it in English. Do not replace it with your own guess. If it conflicts with the diff, say so in the draft.
 
@@ -84,6 +86,7 @@ Even when the purpose is connected, decide with these criteria. When they confli
 Do not force a split. Ask the user. If they approve, split the file by hunk (step 5). Every other file is staged by path.
 
 **When to propose a split:**
+
 - The argument says how to split: build the split proposal as it says.
 - The user prepared the staged changes and gave no split instruction: do not split. Only add a line to the step 3 draft: "分割したほうがよさそうです".
 - Nothing was staged and this skill stages the target: build a split proposal with the criteria above.
@@ -153,6 +156,19 @@ If a pre-commit hook or similar fails, report the error. If the cause can be fix
 ### 7. Next flow
 
 If the user replies "Go Next" or "次", return to step 1, re-read the next staged changes and run the flow again.
+
+## Auto mode
+
+Do not wait for the user. These rules win over the steps above.
+
+| Situation                                              | What to do                                                                     |
+| ------------------------------------------------------ | ------------------------------------------------------------------------------ |
+| The target is unclear                                  | Stop and report to the caller                                                  |
+| The changes have several purposes, within one file too | Split by the step 2 criteria. Split a file by hunk (step 5)                    |
+| A patch fails or the diff does not match               | Stop and report                                                                |
+| A pre-commit hook fails                                | Apply an automatic fix such as formatting and retry. Otherwise stop and report |
+
+Skip step 4. Report the commits as in step 5.
 
 ## Notes
 
