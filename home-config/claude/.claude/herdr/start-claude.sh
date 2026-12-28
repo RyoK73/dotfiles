@@ -17,6 +17,9 @@ issue_number="${4:-}"
 if [[ -z "$branch" || -z "$brief_src" || -z "$pane_id" || -z "$issue_number" ]]; then
 	echo "Usage: start-claude.sh <branch> <brief-file> <pane_id> <issue-number>" >&2
 	exit 1
+elif [[ ! "$branch" =~ ^[A-Za-z0-9][A-Za-z0-9._/-]*$ || "$branch" == *..* ]]; then
+	echo "Error: invalid branch name: $branch" >&2
+	exit 1
 elif [[ ! "$issue_number" =~ ^[0-9]+$ ]]; then
 	echo "Error: issue-number must be digits: $issue_number" >&2
 	exit 1
@@ -30,6 +33,7 @@ brief_path="$brief_dir/$branch.md"
 mv "$brief_src" "$brief_path"
 
 start_prompt="/work #$issue_number $brief_path を読んで、briefの差分を踏まえて実行してください"
-herdr pane run "$pane_id" "claude \"$start_prompt\"" >/dev/null
+printf -v quoted_prompt '%q' "$start_prompt"
+herdr pane run "$pane_id" "claude $quoted_prompt" >/dev/null
 
 echo "brief:     $brief_path"
