@@ -1,16 +1,16 @@
 ---
 name: herdr-start
-description: Use to start a feature in its own herdr worktree workspace. Interview the user to decide what one branch covers, create the worktree and workspace, and start Claude Code there with /grill-tdd (or /work #N for a ready-for-ai spec Issue). Use for "この機能を別ブランチで進めたい" and "worktreeを切って壁打ちを始めて". Works only inside herdr. Not for work in the current branch.
-argument-hint: [feature description or spec Issue number (optional)]
+description: Use to move the implementation of a reviewed spec Issue into its own herdr worktree workspace, where Claude Code starts with /work #N. Called by the work playbook issue-run, or directly with a spec Issue number. Works only inside herdr. Not for designing a feature (use work or grill-tdd) or for work in the current branch.
+argument-hint: <spec Issue number>
 ---
 
 # herdr-start
 
-Create a git worktree and a herdr workspace for one feature. The new workspace starts Claude Code, which reads the brief and begins `/grill-tdd`.
+Create a git worktree and a herdr workspace for one spec Issue, and start Claude Code there. The `reviewed` label is the user's approval, so ask nothing.
 
-`~/.claude/herdr/plant.sh` does the work. This skill decides the scope, gets the branch name approved, and writes the brief.
+`~/.claude/herdr/plant.sh` does the work. This skill names the branch and writes the brief.
 
-State facts from the current code. Treat an Issue as intent only: it was written at some past time and may differ from the code today.
+State facts from the current code. The Issue was written at some past time and may differ from the code today.
 
 ## Pre-check
 
@@ -22,55 +22,40 @@ If empty, tell the user "run this inside herdr" and stop.
 
 ## Steps
 
-### Step 1: Scope
+### Step 1: Read
 
-Read the current code first. Interview from what you read.
-
-1. Update: run `git pull --rebase origin main` before reading code.
+1. Run `gh issue view <N> --comments`. Stop if the labels `spec` and `reviewed` are not both there.
+2. Update: run `git pull --rebase origin main` before reading code.
    - On failure (uncommitted changes, etc.), tell the user the error as is and stop. Do not work around it with `--autostash`.
    - `create.sh` makes the worktree from the current branch (HEAD) and runs `git pull --rebase origin main` again just before. Uncommitted changes are not carried over.
-2. Read `$ARGUMENTS` and the conversation to understand the feature. If there is an Issue number, read it with `gh issue view`. Treat the Issue as intent.
-3. Find the code areas the feature touches and `Read` them.
-
-Then follow `interview`. Target: the scope of one branch (what it includes and what goes to another branch). Stop condition: the confirmed scope. Leave design details and test items to `grill-tdd`.
-
-**Issue mode.** If the argument is an Issue number, check its labels.
-
-- A `spec` with `ready-for-ai` is the spec itself, so skip the interview.
-- Still do items 1 and 3. Compare the Issue with the code, and put every difference in the brief.
-- Then do Steps 2 to 5. Pass the Issue number in Step 4, so the new workspace starts with `/work #<N>` instead of `/grill-tdd`.
-- Any other Issue is only intent. Interview as above.
+3. Find the code areas the spec touches and `Read` them.
 
 ### Step 2: Branch name
 
-Propose one branch name per feature and get the user's approval.
-
-- Separate words with `-`. Example: `feat-create-feature`.
-- Do not create the worktree before approval.
+Name the branch `issue-<N>-<slug>`. The slug is two to four English words from the title, joined with `-`. Example: `issue-12-show-usage-rate`.
 
 ### Step 3: Brief
 
-`Write` a description of the feature to a markdown file in the scratchpad. The new Claude Code starts from this file alone. Before writing, re-read the code behind every fact you put in it. Use these four headings:
+`Write` a markdown file in the scratchpad. Before writing, re-read the code behind every fact you put in it. Use these four headings:
 
 - Current state (from code): only facts you read, with file paths. Include the base branch name and whether there are uncommitted changes.
-- Intent: the feature description, decided policies and constraints, and the branch scope, from the Issue and the conversation.
+- Intent: the spec's goal and scope, plus constraints from the conversation.
 - Differences: where the Issue or conversation disagrees with the current code. "None" if there are none.
 - References: files and Issue numbers to read.
 
 ### Step 4: Run
 
 ```bash
-~/.claude/herdr/plant.sh <branch> <brief-path>              # starts /grill-tdd
-~/.claude/herdr/plant.sh <branch> <brief-path> <issue-number>   # Issue mode: starts /work #N
+~/.claude/herdr/plant.sh <branch> <brief-path> <issue-number>
 ```
 
-The script cleans up merged worktrees, runs `git pull --rebase origin main`, creates the worktree, pushes, saves the brief and starts Claude Code.
+Run it alone in its own Bash call. The script cleans up merged worktrees, runs `git pull --rebase origin main`, creates the worktree, pushes, saves the brief and starts Claude Code.
 
 ### Step 5: Report
 
 Tell the user the worktree path, the workspace, and where the brief was saved.
 
-When Claude Code starts in the new workspace for the first time, it asks whether to trust the folder. Tell the user to choose `Yes, I trust this folder`.
+When Claude Code starts in the new workspace for the first time, it may ask whether to trust the folder. Tell the user to choose `Yes, I trust this folder`.
 
 ## Notes
 

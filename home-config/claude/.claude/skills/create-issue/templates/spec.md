@@ -32,3 +32,11 @@ risk: high | low  (the highest risk among the parts)
 ## Out of scope
 
 (what is explicitly not included)
+
+## Depends on
+
+(Issues that must be merged first, as #N, or "None")
+
+## To confirm
+
+(points the author guessed and the reviewer must check, or "None")

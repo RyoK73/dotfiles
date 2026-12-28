@@ -25,7 +25,7 @@ For the high-risk parts only. The test items are a spec the user decides. Do not
 
 Fill `~/.claude/skills/create-issue/templates/spec.md` with the decisions and the approved test items.
 
-- Working from an Issue (or the user wants one): create the spec Issue with `create-issue` (kind: spec). Do not add `ready-for-ai`. Only the user adds it.
+- Working from an Issue (or the user wants one): create the spec Issue with `create-issue` (kind: spec), labeled `needs-review`. Do not add `reviewed`. Only the user adds it.
 - Otherwise: save it as a local file under `$(~/.claude/herdr/record-path.sh grill-me)` named `YYYY-MM-DD-<slug>.md`, and show the absolute path.
 
 ## 4. Choose how to implement
@@ -34,4 +34,4 @@ Ask the user:
 
 - Claude implements now: plan mode, then follow `tdd` in spec mode with the approved items.
 - The user implements.
-- Stop here. The spec Issue waits for `ready-for-ai` and a later `/work #N`.
+- Stop here. The spec Issue waits for `reviewed` and a later `/work #N`.

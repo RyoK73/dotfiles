@@ -13,7 +13,8 @@ Route the request to one playbook and follow its steps. You are the orchestrator
 
    | Request | Route |
    |---|---|
-   | Issue number or URL, label `spec` and `ready-for-ai` | `playbooks/issue-run.md` |
+   | Build a spec Issue (number or URL), or "build the reviewed specs" (no number) | `playbooks/issue-run.md` |
+   | Change a spec Issue that waits for review (`needs-review`) | `playbooks/issue-draft.md` (rework) |
    | Issue number or URL, label `report` or `feature` | `playbooks/issue-draft.md` (make its spec) |
    | Decisions needed before building (spec, tests, scope) | `playbooks/issue-draft.md` |
       | "Note this", "I found a bug", an observation to keep | `create-issue` with kind `report`. No playbook |

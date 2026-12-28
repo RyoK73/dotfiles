@@ -1,6 +1,6 @@
 ---
 name: interview
-description: Shared method for interviewing the user, one question at a time, until the caller's target is fully decided. Called by grill, grill-tdd, herdr-start, pr-review and issue-draft. Rarely called directly.
+description: Shared method for interviewing the user, one question at a time, until the caller's target is fully decided. Called by grill, grill-tdd, create-issue, pr-review and issue-draft. Rarely called directly.
 disable-model-invocation: true
 ---
 

@@ -2,7 +2,7 @@
 # deny-worktree-branch.sh — PreToolUse hook for Claude Code
 #
 # エージェントの判断によるworktreeやブランチの作成を拒否して、
-# /herdr-start を使うようユーザーに提案する形で Claude に返す。
+# /herdr-start の経路を Claude に案内する。
 # 作業場所のルールは rules/common/git-workflow.md にある。
 #
 # 拒否する対象:
@@ -30,7 +30,7 @@ deny() {
 	exit 0
 }
 
-reason="worktreeやブランチは、エージェントの判断で作りません。worktreeで進めたい場合は、ユーザーに /herdr-start の利用を提案してください。指示がなければ、今いる場所で作業します。"
+reason="worktreeやブランチは、エージェントの判断で作りません。reviewed な spec Issue の実装は、/herdr-start で引き継いでください。それ以外は、今いる場所で作業します。"
 
 case "$tool_name" in
 EnterWorktree)

@@ -54,7 +54,7 @@ Write the title and body of a draft PR, get approval, then create it. Used by `p
 
 ## Create
 
-Show the title and body, and create the PR after the user approves. In an `issue-run`, the spec Issue's `ready-for-ai` label is the approval.
+Show the title and body, and create the PR after the user approves. In an `issue-run`, the spec Issue's `reviewed` label is the approval.
 
 ```bash
 gh pr create --title "{title}" --body-file {body file} --draft
