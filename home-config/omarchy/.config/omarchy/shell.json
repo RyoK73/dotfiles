@@ -13,11 +13,6 @@
       "centerBegin": [
         {
           "id": "omarchy.indicators"
-        },
-        {
-          "id": "tornikegomareli.spaces",
-          "previewActive": true,
-          "previewStyle": "windows"
         }
       ],
       "centerEnd": [
@@ -105,12 +100,8 @@
     },
     "position": "top"
   },
-  "cloneSourceRestores": [
-    "io.github.braudel-s.lock-clock"
-  ],
-  "disabledPlugins": [
-    "omarchy.lock"
-  ],
+  "cloneSourceRestores": ["io.github.braudel-s.lock-clock"],
+  "disabledPlugins": ["omarchy.lock"],
   "dock": {
     "background": "auto",
     "pinned": [
