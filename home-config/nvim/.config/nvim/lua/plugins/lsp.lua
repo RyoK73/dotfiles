@@ -30,6 +30,17 @@ return {
           },
         },
       },
+      qmlls = {
+        -- cmd = { "qmlls", "-I", "/usr/lib/qt6/qml" },
+        filetypes = { "qml", "qmljs" },
+        cmd = {
+          "/usr/bin/qmlls6",
+          "-I",
+          "/usr/lib/qt6/qml",
+          "-I",
+          vim.fn.expand("~/.local/share/qml-imports"),
+        },
+      },
       -- ts_ls = {
       --   init_options = {
       --     preferences = {
