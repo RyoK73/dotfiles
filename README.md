@@ -85,6 +85,33 @@ Use `scripts/apply-template.sh` to copy them.
 
 See [templates/README.md](./templates/README.md) for details.
 
+## Prettier hook for Claude Code
+
+Claude Code formats every file it changes with `Edit` or `Write`, but only in projects that have a Prettier config.
+A config is a `.prettierrc*` file, a `prettier.config.*` file, or a `prettier` key in `package.json`.
+
+The hook picks the first match in this table, so the version follows the project:
+
+| Project setup                                   | Prettier used                   |
+| ----------------------------------------------- | ------------------------------- |
+| `package.json` lists `prettier` as a dependency | The copy in `node_modules`      |
+| A project mise config lists Prettier            | The copy that mise installed    |
+| Neither                                         | The one on `PATH`, outside mise |
+
+The hook skips the file when the matching copy is not installed.
+
+To pin a version in a project without `package.json`, run this in the project and add a Prettier config:
+
+```bash
+mise use npm:prettier@3.8.1
+```
+
+**Warning:** the hook runs without a permission prompt.
+It executes the project's `node_modules` Prettier, JavaScript config, and plugins.
+Be careful when Claude Code edits a repository you do not trust.
+
+To test the hook, run `bash home-config/claude/.claude/hooks/prettier-format.test.sh`.
+
 ## Hyprland
 
 The Hyprland config is written in Lua.
