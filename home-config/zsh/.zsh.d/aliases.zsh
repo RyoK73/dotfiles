@@ -5,6 +5,7 @@
 # ===
 alias -s {md,lua,ts,tsx,js,jsx,json,jsonc,conf,toml,yaml,yml,toml,html,css,zshrc,zsh,go}=$EDITOR
 alias npm="pnpm"
+alias npx="pnx"
 alias cat="bat"
 alias xopen="xdg-open"
 alias cdnv="cd $HOME/.config/nvim/lua/plugins"
