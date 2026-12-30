@@ -91,6 +91,10 @@ output=$(jq -n '{tool_name: "Bash", tool_input: {command: "rm -rf dist", timeout
 report "コマンドの実行に使う他の入力は、変わらない" \
 	"$(jq '.hookSpecificOutput.updatedInput | .timeout == 5000 and .run_in_background == true' <<<"$output")"
 
+run_hook Bash "cd build && rm -rf dist | git -C repo config user.name x"
+report "一致した段は、モデルの説明より前にすべて表示される" \
+	"$(jq '.hookSpecificOutput.updatedInput.description | startswith("⚠ 確認対象: rm -rf dist\n⚠ 確認対象: git -C repo config user.name x\n実行内容(Haikuによる未検証の説明):\n")' <<<"$output")"
+
 expect_silent "一致しないコマンドでは、何も出力せずclaudeも呼ばない" Bash "ls -la | grep a"
 expect_silent "クォート内の区切り文字の後ろにある文字列には、反応しない" Bash 'echo "a; rm -rf dist"'
 expect_silent "クォート内の改行の後ろにある文字列には、反応しない" Bash $'echo "a\nrm -rf dist"'
