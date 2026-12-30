@@ -22,7 +22,7 @@ setopt auto_cd
 setopt PROMPT_SUBST
 
 # pnpm
-export PNPM_HOME="/home/taruroma/.local/share/pnpm"
+export PNPM_HOME="$HOME/.local/share/pnpm"
 case ":$PATH:" in
 *":$PNPM_HOME/bin:"*) ;;
 *) export PATH="$PNPM_HOME/bin:$PATH" ;;

@@ -30,7 +30,7 @@ require("default.hypr.toggles")
 
 -- Add any other personal Hyprland configuration below.
 -- o.window("qemu", { workspace = "5" })
-pcall(dofile, "/home/taruroma/.config/hypr/openwhispr-binds.lua")
+pcall(dofile, os.getenv("HOME") .. "/.config/hypr/openwhispr-binds.lua")
 
 -- My custom files
 

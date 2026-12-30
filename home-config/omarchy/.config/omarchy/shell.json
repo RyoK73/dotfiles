@@ -79,21 +79,21 @@
         {
           "id": "omarchy.menu"
         },
-        { "id": "taruroma.island-cap", "edge": "start" },
-        { "id": "taruroma.musicbar" },
-        { "id": "taruroma.island-cap", "edge": "end" }
+        { "id": "ryok73.island-cap", "edge": "start" },
+        { "id": "ryok73.musicbar" },
+        { "id": "ryok73.island-cap", "edge": "end" }
       ],
       "right": [
         {
           "edge": "start",
-          "id": "taruroma.island-cap"
+          "id": "ryok73.island-cap"
         },
         {
-          "id": "taruroma.aibar"
+          "id": "ryok73.aibar"
         },
         {
           "edge": "end",
-          "id": "taruroma.island-cap"
+          "id": "ryok73.island-cap"
         }
       ],
       "tray": []
@@ -125,7 +125,7 @@
       "id": "io.github.braudel-s.lock-clock"
     },
     {
-      "id": "taruroma.musicbar"
+      "id": "ryok73.musicbar"
     }
   ],
   "version": 1
