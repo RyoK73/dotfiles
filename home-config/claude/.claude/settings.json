@@ -227,11 +227,6 @@
         "hooks": [
           {
             "type": "command",
-            "command": "~/.claude/hooks/pipe-stage-permission.sh",
-            "timeout": 5
-          },
-          {
-            "type": "command",
             "command": "~/.claude/hooks/block-env.sh",
             "timeout": 5
           },
