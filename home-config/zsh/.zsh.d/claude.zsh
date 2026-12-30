@@ -33,6 +33,12 @@ function cct() {
 	claude /grill --name "think-${1}"
 }
 
+# claude codeを/workで呼び出す。引数があれば、作業内容として渡す。
+# 例：ccw "ログイン時の401を直して"
+function ccw() {
+	claude "/work $*"
+}
+
 # git-commitスキル付きでclaude codeを呼び出す。引数があれば、コミットのWhyとして渡す。
 # 例：ccg "401が出るのはトークン期限切れのため"
 function ccg() {
