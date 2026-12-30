@@ -48,7 +48,7 @@ o.rebind(
 	o.launch([[xdg-terminal-exec --dir="$(~/.config/hypr/scripts/terminal-cwd.sh)"]])
 )
 o.rebind("SUPER + SHIFT + A", "Claude", { webapp = "https://claude.ai/new" })
-o.rebind("SUPER + SHIFT + G", "Github", { webapp = "https://github.com/RyoK73" })
+o.rebind("SUPER + SHIFT + G", "Github", { webapp = "https://github.com/issues" })
 
 -- ウィンドウの上下分割と左右分割を切り替えます。
 o.bind("SUPER + Y", "Toggle window split", hl.dsp.layout("togglesplit"))
