@@ -27,7 +27,7 @@ fi
 # マージ済みのworktreeを先に片付ける。失敗しても作成は続ける。
 "$script_dir/cut.sh" || echo "Warning: cut.sh failed, continuing" >&2
 
-created=$("$script_dir/create.sh" "$branch")
+created=$("$script_dir/create.sh" "$branch" --no-focus)
 worktree_path=$(sed -n 's/^worktree_path=//p' <<<"$created")
 workspace_id=$(sed -n 's/^workspace_id=//p' <<<"$created")
 pane_id=$(sed -n 's/^pane_id=//p' <<<"$created")
