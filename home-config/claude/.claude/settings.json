@@ -118,7 +118,7 @@
           },
           {
             "type": "command",
-            "command": "f=\"$HOME/.config/omarchy/plugins/ryok73.aibar/hooks/record-notification.js\"; [ ! -f \"$f\" ] || node \"$f\"",
+            "command": "f=\"$HOME/.config/omarchy/plugins/ryok73.aibar/hooks/record-session-event.js\"; [ ! -f \"$f\" ] || node \"$f\"",
             "timeout": 5
           }
         ]
@@ -129,7 +129,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "f=\"$HOME/.config/omarchy/plugins/ryok73.aibar/hooks/record-notification.js\"; [ ! -f \"$f\" ] || node \"$f\"",
+            "command": "f=\"$HOME/.config/omarchy/plugins/ryok73.aibar/hooks/record-session-event.js\"; [ ! -f \"$f\" ] || node \"$f\"",
             "timeout": 5
           }
         ]
@@ -150,7 +150,18 @@
         "hooks": [
           {
             "type": "command",
-            "command": "f=\"$HOME/.config/omarchy/plugins/ryok73.aibar/hooks/record-notification.js\"; [ ! -f \"$f\" ] || node \"$f\"",
+            "command": "f=\"$HOME/.config/omarchy/plugins/ryok73.aibar/hooks/record-session-event.js\"; [ ! -f \"$f\" ] || node \"$f\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=\"$HOME/.config/omarchy/plugins/ryok73.aibar/hooks/record-session-event.js\"; [ ! -f \"$f\" ] || node \"$f\"",
             "timeout": 5
           }
         ]
@@ -161,7 +172,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "f=\"$HOME/.config/omarchy/plugins/ryok73.aibar/hooks/record-notification.js\"; [ ! -f \"$f\" ] || node \"$f\"",
+            "command": "f=\"$HOME/.config/omarchy/plugins/ryok73.aibar/hooks/record-session-event.js\"; [ ! -f \"$f\" ] || node \"$f\"",
             "timeout": 5
           }
         ]
@@ -172,7 +183,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "f=\"$HOME/.config/omarchy/plugins/ryok73.aibar/hooks/record-notification.js\"; [ ! -f \"$f\" ] || node \"$f\"",
+            "command": "f=\"$HOME/.config/omarchy/plugins/ryok73.aibar/hooks/record-session-event.js\"; [ ! -f \"$f\" ] || node \"$f\"",
             "timeout": 5
           }
         ]
@@ -183,7 +194,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "f=\"$HOME/.config/omarchy/plugins/ryok73.aibar/hooks/record-notification.js\"; [ ! -f \"$f\" ] || node \"$f\"",
+            "command": "f=\"$HOME/.config/omarchy/plugins/ryok73.aibar/hooks/record-session-event.js\"; [ ! -f \"$f\" ] || node \"$f\"",
             "timeout": 5
           }
         ]
@@ -194,7 +205,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "f=\"$HOME/.config/omarchy/plugins/ryok73.aibar/hooks/record-notification.js\"; [ ! -f \"$f\" ] || node \"$f\"",
+            "command": "f=\"$HOME/.config/omarchy/plugins/ryok73.aibar/hooks/record-session-event.js\"; [ ! -f \"$f\" ] || node \"$f\"",
             "timeout": 5
           }
         ]
@@ -205,7 +216,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "f=\"$HOME/.config/omarchy/plugins/ryok73.aibar/hooks/record-notification.js\"; [ ! -f \"$f\" ] || node \"$f\"",
+            "command": "f=\"$HOME/.config/omarchy/plugins/ryok73.aibar/hooks/record-session-event.js\"; [ ! -f \"$f\" ] || node \"$f\"",
             "timeout": 5
           }
         ]
@@ -258,11 +269,10 @@
         ]
       },
       {
-        "matcher": "AskUserQuestion",
         "hooks": [
           {
             "type": "command",
-            "command": "f=\"$HOME/.config/omarchy/plugins/ryok73.aibar/hooks/record-notification.js\"; [ ! -f \"$f\" ] || node \"$f\"",
+            "command": "f=\"$HOME/.config/omarchy/plugins/ryok73.aibar/hooks/record-session-event.js\"; [ ! -f \"$f\" ] || node \"$f\"",
             "timeout": 5
           }
         ]
