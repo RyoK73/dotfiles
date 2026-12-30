@@ -6,16 +6,54 @@
         {
           "format": "yy/MM/dd ddd HH:mm",
           "formatAlt": "d MMMM 'W'ww yyyy",
-          "id": "omarchy.clock",
+          "id": "ryok73.clock",
           "verticalFormat": "HH\n—\nmm"
         }
       ],
       "centerBegin": [
         {
-          "id": "omarchy.indicators"
+          "id": "ryok73.island-cap",
+          "edge": "start"
+        },
+        {
+          "id": "ryok73.workspaces"
+        },
+        {
+          "id": "ryok73.island-cap",
+          "edge": "end"
+        },
+        {
+          "id": "omarchy.spacer"
+        },
+        {
+          "id": "ryok73.island-cap",
+          "edge": "start"
+        },
+        {
+          "id": "ryok73.indicators"
         }
       ],
       "centerEnd": [
+        {
+          "id": "ryok73.island-cap",
+          "edge": "end"
+        },
+        {
+          "id": "omarchy.spacer"
+        },
+        {
+          "id": "ryok73.island-cap",
+          "edge": "start"
+        },
+        {
+          "id": "ryok73.tray"
+        },
+        {
+          "id": "ryok73.island-cap",
+          "edge": "end"
+        }
+      ],
+      "tray": [
         {
           "cities": [
             {
@@ -48,9 +86,6 @@
           "id": "omarchy.system-update"
         },
         {
-          "id": "omarchy.tray"
-        },
-        {
           "id": "omarchy.camera"
         },
         {
@@ -79,9 +114,17 @@
         {
           "id": "omarchy.menu"
         },
-        { "id": "ryok73.island-cap", "edge": "start" },
-        { "id": "ryok73.musicbar" },
-        { "id": "ryok73.island-cap", "edge": "end" }
+        {
+          "id": "ryok73.island-cap",
+          "edge": "start"
+        },
+        {
+          "id": "ryok73.musicbar"
+        },
+        {
+          "id": "ryok73.island-cap",
+          "edge": "end"
+        }
       ],
       "right": [
         {
@@ -95,8 +138,7 @@
           "edge": "end",
           "id": "ryok73.island-cap"
         }
-      ],
-      "tray": []
+      ]
     },
     "position": "top"
   },
