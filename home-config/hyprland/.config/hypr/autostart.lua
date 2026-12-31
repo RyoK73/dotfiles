@@ -8,4 +8,7 @@ hl.on("hyprland.start", function()
 
   -- keyd のアプリケーションごとのキーマップを、デーモンとして起動します。
   hl.exec_cmd("keyd-application-mapper -d")
+
+  -- OpenRGB をトレイに常駐させ、全デバイスを消灯します。
+  hl.exec_cmd("openrgb --startminimized --mode direct --color 000000")
 end)
