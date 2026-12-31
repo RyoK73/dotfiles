@@ -1,5 +1,6 @@
 export PATH="$HOME/.local/bin:$PATH"
 export EDITOR="nvim"
+export LANG="${LANG:-ja_JP.UTF-8}"
 
 # golang
 export PATH="$(go env GOBIN):$PATH"
