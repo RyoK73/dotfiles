@@ -12,22 +12,7 @@
       ],
       "centerBegin": [
         {
-          "id": "ryok73.island-cap",
-          "edge": "start"
-        },
-        {
           "id": "ryok73.workspaces"
-        },
-        {
-          "id": "ryok73.island-cap",
-          "edge": "end"
-        },
-        {
-          "id": "omarchy.spacer"
-        },
-        {
-          "id": "ryok73.island-cap",
-          "edge": "start"
         },
         {
           "id": "ryok73.indicators"
@@ -35,22 +20,7 @@
       ],
       "centerEnd": [
         {
-          "id": "ryok73.island-cap",
-          "edge": "end"
-        },
-        {
-          "id": "omarchy.spacer"
-        },
-        {
-          "id": "ryok73.island-cap",
-          "edge": "start"
-        },
-        {
           "id": "ryok73.tray"
-        },
-        {
-          "id": "ryok73.island-cap",
-          "edge": "end"
         }
       ],
       "tray": [
@@ -115,28 +85,12 @@
           "id": "omarchy.menu"
         },
         {
-          "id": "ryok73.island-cap",
-          "edge": "start"
-        },
-        {
           "id": "ryok73.musicbar"
-        },
-        {
-          "id": "ryok73.island-cap",
-          "edge": "end"
         }
       ],
       "right": [
         {
-          "edge": "start",
-          "id": "ryok73.island-cap"
-        },
-        {
           "id": "ryok73.aibar"
-        },
-        {
-          "edge": "end",
-          "id": "ryok73.island-cap"
         }
       ]
     },
