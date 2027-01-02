@@ -96,8 +96,12 @@
     },
     "position": "top"
   },
-  "cloneSourceRestores": ["io.github.braudel-s.lock-clock"],
-  "disabledPlugins": ["omarchy.lock"],
+  "cloneSourceRestores": [
+    "io.github.braudel-s.lock-clock"
+  ],
+  "disabledPlugins": [
+    "omarchy.lock"
+  ],
   "dock": {
     "background": "auto",
     "pinned": [
