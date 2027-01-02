@@ -1,3 +1,17 @@
+# ==== Types ====
+# feat:     ✨ A new feature for the user
+# fix:      🐛 A bug fix
+# docs:     📝 Documentation only
+# style:    🎨 Formatting or lint fixes. No change in meaning
+# refactor: ♻️ Restructure code. No change in behavior
+# perf:     ⚡️ Make it faster or lighter. No change in behavior
+# test:     ✅ Add or fix tests only
+# build:    📦️ Build system, packaging, dependency updates
+# ci:       👷 CI configuration and scripts
+# chore:    🔧 Config and tooling that fit no other type
+# revert:   ⏪️ Undo an earlier commit. Name that commit in the body
+# wip:      🚧 Work in progress. List the tasks in progress as bullets in the body
+# 
 # ==== Format ====
 # <emoji><type>(<scope>): <Subject> (50 characters or fewer)
 #
@@ -26,17 +40,3 @@
 #
 #   Verified: pnpm test auth (12 passed)
 #   Closes #123
-#
-# ==== Types ====
-# feat:     ✨ A new feature for the user
-# fix:      🐛 A bug fix
-# docs:     📝 Documentation only
-# style:    🎨 Formatting or lint fixes. No change in meaning
-# refactor: ♻️ Restructure code. No change in behavior
-# perf:     ⚡️ Make it faster or lighter. No change in behavior
-# test:     ✅ Add or fix tests only
-# build:    📦️ Build system, packaging, dependency updates
-# ci:       👷 CI configuration and scripts
-# chore:    🔧 Config and tooling that fit no other type
-# revert:   ⏪️ Undo an earlier commit. Name that commit in the body
-# wip:      🚧 Work in progress. List the tasks in progress as bullets in the body
