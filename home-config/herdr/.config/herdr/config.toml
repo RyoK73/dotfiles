@@ -66,6 +66,8 @@ help = "super+shift+s"
 reload_config = "super+shift+ctrl+c"
 
 ## navi
+navigate_workspace_up = "k"
+navigate_workspace_down = "j"
 goto = "super+n"
 
 ## workspace
